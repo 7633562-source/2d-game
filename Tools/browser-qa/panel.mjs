@@ -85,18 +85,26 @@ const diagnostics = { game: gameUrl.href, browser: browser.version(), errors: []
 const outputs = process.env.KINEMARIS_QA_OUTPUT ?? 'browser-qa-results';
 const buildPath = '/2d-game/Build/';
 
+function recordError(message) {
+  const line = message.split('\n', 1)[0];
+  const previous = diagnostics.errors.find(entry => entry.message === line);
+  if (previous) previous.count++;
+  else if (diagnostics.errors.length < 40) diagnostics.errors.push({ message: line, count: 1 });
+}
+
 await page.route('**/*', route => {
   const url = new URL(route.request().url());
-  const gameRequest = url.origin === gameUrl.origin && url.pathname.startsWith('/2d-game/');
+  const gameRequest = url.origin === gameUrl.origin &&
+    (!route.request().isNavigationRequest() || url.pathname.startsWith('/2d-game/'));
   return gameRequest ? route.continue() : route.abort();
 });
 page.on('dialog', async dialog => {
-  diagnostics.errors.push(dialog.message());
+  recordError(dialog.message());
   await dialog.dismiss().catch(() => {});
 });
-page.on('pageerror', error => diagnostics.errors.push(error.message));
+page.on('pageerror', error => recordError(error.message));
 page.on('console', message => {
-  if (message.type() === 'error') diagnostics.errors.push(message.text());
+  if (message.type() === 'error') recordError(message.text());
 });
 page.on('response', response => {
   const url = new URL(response.url());
@@ -219,7 +227,14 @@ try {
       throw new Error('The Unity canvas did not receive the expected key press and release.');
     }
     await image.screenshot({ path: outputs + '/after-key.png' });
-    diagnostics.result = 'Unity initialized, and the panel returned fresh captures before and after keyboard input.';
+    const displayedFrame = await image.boundingBox();
+    await image.click({ position: {
+      x: 841 * displayedFrame.width / viewport.width,
+      y: 112 * displayedFrame.height / viewport.height
+    } });
+    await waitForImage(3);
+    await image.screenshot({ path: outputs + '/after-strength-click.png' });
+    diagnostics.result = 'Unity initialized, the canvas received the key press and release, and the panel captured the result of a click on the Strength minus button.';
   }
 } catch (error) {
   diagnostics.failure = error.message;
