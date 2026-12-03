@@ -31,6 +31,7 @@ const frame = document.getElementById('frame');
 const status = document.getElementById('status');
 const controls = document.querySelectorAll('button, select');
 let busy = false;
+let revision = 0;
 async function run(command) {
   if (busy) return;
   busy = true;
@@ -45,7 +46,9 @@ async function run(command) {
     const previous = frame.src;
     frame.src = image;
     if (previous.startsWith('blob:')) URL.revokeObjectURL(previous);
+    await frame.decode();
     status.textContent = 'Frame updated.';
+    frame.dataset.revision = String(++revision);
   } catch (error) {
     status.textContent = error.message;
   } finally {
@@ -193,20 +196,28 @@ try {
     const panelPage = await browser.newPage({ viewport, acceptDownloads: false });
     const image = panelPage.locator('#frame');
     const status = panelPage.getByRole('status');
-    const waitForImage = async oldSource => {
-      await panelPage.waitForFunction(previous => {
-        const frame = document.querySelector('#frame');
-        return frame.src !== previous && frame.complete && frame.naturalWidth === 960;
-      }, oldSource, { timeout: 15000 });
+    const waitForImage = async revision => {
+      await panelPage.locator('#frame[data-revision="' + revision + '"]').waitFor({ timeout: 15000 });
       if (await status.textContent() !== 'Frame updated.') throw new Error(await status.textContent());
     };
     await panelPage.goto(address);
-    await waitForImage('');
+    await waitForImage(1);
     await image.screenshot({ path: outputs + '/before.png' });
-    const oldSource = await image.getAttribute('src');
+    await page.evaluate(() => {
+      window.qaKeyEvents = [];
+      for (const type of ['keydown', 'keyup']) {
+        document.addEventListener(type, event => {
+          if (event.target.id === 'unity-canvas') window.qaKeyEvents.push([type, event.key]);
+        }, { capture: true });
+      }
+    });
     await panelPage.locator('#key').selectOption('ArrowRight');
     await panelPage.getByRole('button', { name: 'Hold key' }).click();
-    await waitForImage(oldSource);
+    await waitForImage(2);
+    diagnostics.keyEvents = await page.evaluate(() => window.qaKeyEvents);
+    if (JSON.stringify(diagnostics.keyEvents) !== JSON.stringify([['keydown', 'ArrowRight'], ['keyup', 'ArrowRight']])) {
+      throw new Error('The Unity canvas did not receive the expected key press and release.');
+    }
     await image.screenshot({ path: outputs + '/after-key.png' });
     diagnostics.result = 'Unity initialized, and the panel returned fresh captures before and after keyboard input.';
   }
