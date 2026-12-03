@@ -251,7 +251,35 @@ try {
       throw new Error('The Unity canvas did not receive the expected click.');
     }
     await image.screenshot({ path: outputs + '/after-strength-click.png' });
-    diagnostics.result = 'Unity initialized, the canvas received the key press and release, and the panel captured the result of a click on the Strength minus button.';
+    await image.click({ position: {
+      x: 680 * displayedFrame.width / viewport.width,
+      y: 127 * displayedFrame.height / viewport.height
+    } });
+    await waitForImage(4);
+    await image.screenshot({ path: outputs + '/panel-strength-slider.png' });
+
+    await page.bringToFront();
+    await loadGame();
+    await page.screenshot({ path: outputs + '/direct-before.png' });
+    diagnostics.directInput = await page.evaluate(() => ({
+      documentFocused: document.hasFocus(),
+      visible: document.visibilityState,
+      strengthHitTarget: document.elementFromPoint(840, 111)?.id,
+      sliderHitTarget: document.elementFromPoint(680, 127)?.id
+    }));
+    await runCommand({ type: 'click', x: 840, y: 111 });
+    await page.screenshot({ path: outputs + '/direct-minus.png' });
+    await page.mouse.move(714, 117);
+    await page.mouse.down();
+    try {
+      await page.mouse.move(680, 126, { steps: 20 });
+      await new Promise(resolve => setTimeout(resolve, 250));
+    } finally {
+      await page.mouse.up();
+    }
+    await new Promise(resolve => setTimeout(resolve, 350));
+    await page.screenshot({ path: outputs + '/direct-slider.png' });
+    diagnostics.result = 'Captured the Strength button and slider via the panel and direct Chromium input. Compare the visible UI states separately from input delivery.';
   }
 } catch (error) {
   diagnostics.failure = error.message;
