@@ -127,7 +127,14 @@ async function loadGame() {
 async function runCommand(command) {
   if (command.type === 'reload') return loadGame();
   if (command.type === 'click') {
-    await page.mouse.click(command.x, command.y);
+    await page.mouse.move(command.x, command.y);
+    await page.mouse.down();
+    try {
+      await new Promise(resolve => setTimeout(resolve, 200));
+    } finally {
+      await page.mouse.up();
+    }
+    await new Promise(resolve => setTimeout(resolve, 350));
     return;
   }
   await page.locator('#unity-canvas').focus();
@@ -213,6 +220,12 @@ try {
     await image.screenshot({ path: outputs + '/before.png' });
     await page.evaluate(() => {
       window.qaKeyEvents = [];
+      window.qaPointerEvents = [];
+      for (const type of ['pointerdown', 'pointerup']) {
+        document.addEventListener(type, event => {
+          if (event.target.id === 'unity-canvas') window.qaPointerEvents.push([type, event.clientX, event.clientY]);
+        }, { capture: true });
+      }
       for (const type of ['keydown', 'keyup']) {
         document.addEventListener(type, event => {
           if (event.target.id === 'unity-canvas') window.qaKeyEvents.push([type, event.key]);
@@ -233,6 +246,10 @@ try {
       y: 112 * displayedFrame.height / viewport.height
     } });
     await waitForImage(3);
+    diagnostics.pointerEvents = await page.evaluate(() => window.qaPointerEvents);
+    if (diagnostics.pointerEvents.map(event => event[0]).join() !== 'pointerdown,pointerup') {
+      throw new Error('The Unity canvas did not receive the expected click.');
+    }
     await image.screenshot({ path: outputs + '/after-strength-click.png' });
     diagnostics.result = 'Unity initialized, the canvas received the key press and release, and the panel captured the result of a click on the Strength minus button.';
   }
