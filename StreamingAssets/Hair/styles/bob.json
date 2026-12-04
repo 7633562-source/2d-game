@@ -1,0 +1,152 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "bob",
+  "name": "bob",
+  "nameRu": "каре с чёлкой",
+  "tags": [
+    "medium",
+    "fringe"
+  ],
+  "comment": "~16 cm even cut on fine hair (lg 0.045) hangs to the jaw; 5 cm sag-free fringe",
+  "color": {
+    "root": [
+      0.06,
+      0.05,
+      0.05
+    ],
+    "tip": [
+      0.11,
+      0.09,
+      0.09
+    ]
+  },
+  "mass": {
+    "alpha": 1.0,
+    "volume": 0.012
+  },
+  "hairline": 0.62,
+  "physics": {
+    "lg": 0.045
+  },
+  "layers": [
+    {
+      "id": "main",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          62,
+          215
+        ],
+        "rho": [
+          0.55,
+          1.0
+        ]
+      },
+      "strands": 900,
+      "guides": 24,
+      "points": 8,
+      "length": {
+        "m": 0.16,
+        "jitter": 0.08
+      },
+      "dir": {
+        "flow": 0.65,
+        "lift": 0.2,
+        "jitter": 0.08
+      },
+      "shape": {
+        "bend": 0.75
+      },
+      "clump": {
+        "strength": 0.3
+      },
+      "width": [
+        0.003,
+        0.001
+      ],
+      "alpha": 0.9,
+      "tone": 1.0
+    },
+    {
+      "id": "fringe",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          40,
+          80
+        ],
+        "rho": [
+          0.75,
+          1.0
+        ]
+      },
+      "strands": 220,
+      "guides": 6,
+      "points": 8,
+      "length": {
+        "m": 0.05,
+        "jitter": 0.1
+      },
+      "dir": {
+        "flow": 0.0,
+        "lift": 0.9,
+        "jitter": 0.08
+      },
+      "shape": {
+        "bend": 0.95
+      },
+      "clump": {
+        "strength": 0.25
+      },
+      "width": [
+        0.0028,
+        0.0009
+      ],
+      "alpha": 0.9,
+      "tone": 1.0,
+      "tags": [
+        "fringe"
+      ],
+      "sagFree": 1
+    },
+    {
+      "id": "far",
+      "draw": "far",
+      "zone": {
+        "theta": [
+          120,
+          215
+        ],
+        "rho": [
+          0.6,
+          1.0
+        ]
+      },
+      "strands": 200,
+      "guides": 0,
+      "points": 8,
+      "length": {
+        "m": 0.15,
+        "jitter": 0.08
+      },
+      "dir": {
+        "flow": 0.65,
+        "lift": 0.2,
+        "jitter": 0.1
+      },
+      "shape": {
+        "bend": 0.75
+      },
+      "clump": {
+        "strength": 0.3
+      },
+      "width": [
+        0.003,
+        0.001
+      ],
+      "alpha": 0.85,
+      "tone": 0.7
+    }
+  ]
+}

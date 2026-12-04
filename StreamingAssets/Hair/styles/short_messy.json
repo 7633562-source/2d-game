@@ -1,0 +1,150 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "short_messy",
+  "name": "short_messy",
+  "nameRu": "короткая растрёпанная",
+  "tags": [
+    "short",
+    "default"
+  ],
+  "comment": "the P2a default cut: 6 cm, 14x5 out + 6x5 near guides, far layer follows; P2b: textured short hair (lg 0.08, rootStiff 2, zetaRel 10) cuts the run swing (tipMean 14.7 -> 2.9 mm, worst frame jump 28.7 -> 18 mm)",
+  "color": {
+    "root": [
+      0.17,
+      0.13,
+      0.1
+    ],
+    "tip": [
+      0.27,
+      0.21,
+      0.16
+    ]
+  },
+  "mass": {
+    "alpha": 1.0,
+    "volume": 0.009
+  },
+  "hairline": 0.6,
+  "layers": [
+    {
+      "id": "out",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          25,
+          215
+        ],
+        "rho": [
+          0.55,
+          1.0
+        ]
+      },
+      "strands": 630,
+      "guides": 14,
+      "points": 5,
+      "length": {
+        "m": 0.06,
+        "jitter": 0.3
+      },
+      "dir": {
+        "flow": 0.6,
+        "lift": 0.35,
+        "jitter": 0.16
+      },
+      "shape": {
+        "bend": 0.3
+      },
+      "clump": {
+        "strength": 0.22
+      },
+      "width": [
+        0.0032,
+        0.0009
+      ],
+      "alpha": 0.85,
+      "tone": 1.0
+    },
+    {
+      "id": "near",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          30,
+          205
+        ],
+        "rho": [
+          0.78,
+          1.02
+        ]
+      },
+      "strands": 210,
+      "guides": 6,
+      "points": 5,
+      "length": {
+        "m": 0.068,
+        "jitter": 0.22
+      },
+      "dir": {
+        "flow": 0.7,
+        "lift": 0.28,
+        "jitter": 0.12
+      },
+      "shape": {
+        "bend": 0.34
+      },
+      "clump": {
+        "strength": 0.3
+      },
+      "width": [
+        0.0036,
+        0.0009
+      ],
+      "alpha": 0.9,
+      "tone": 1.0
+    },
+    {
+      "id": "far",
+      "draw": "far",
+      "zone": {
+        "theta": [
+          120,
+          215
+        ],
+        "rho": [
+          0.72,
+          1.0
+        ]
+      },
+      "strands": 90,
+      "guides": 0,
+      "points": 5,
+      "length": {
+        "m": 0.058,
+        "jitter": 0.25
+      },
+      "dir": {
+        "flow": 0.65,
+        "lift": 0.25,
+        "jitter": 0.14
+      },
+      "shape": {
+        "bend": 0.34
+      },
+      "clump": {
+        "strength": 0.25
+      },
+      "width": [
+        0.0029,
+        0.0009
+      ],
+      "alpha": 0.8,
+      "tone": 0.7
+    }
+  ],
+  "physics": {
+    "lg": 0.08,
+    "rootStiff": 2.0,
+    "zetaRel": 10.0
+  }
+}

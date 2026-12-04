@@ -1,0 +1,15 @@
+{
+ "note": "Strength band -> body set under StreamingAssets/Skin. Band index = strength / 10, clamped to 0..9; the ten artist sets live in Skin/bands/b0 .. b9 (the older body-s00..body-s90 series is left in place, unused).",
+ "bands": [
+  "bands/b0",
+  "bands/b1",
+  "bands/b2",
+  "bands/b3",
+  "bands/b4",
+  "bands/b5",
+  "bands/b6",
+  "bands/b7",
+  "bands/b8",
+  "bands/b9"
+ ]
+}

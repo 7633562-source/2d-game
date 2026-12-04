@@ -1,0 +1,148 @@
+{
+ "slot": "deep_night",
+ "title": "deep night - darker than night_m1, moon low but readable, lanterns carry, bright stars, dense ground fog",
+ "moon": {
+  "color": "#B8C8E6",
+  "intensity": 0.38,
+  "radius": 13.0,
+  "height": 5.5,
+  "innerRadius": 2.0,
+  "falloff": 0.7
+ },
+ "global": {
+  "color": "#7A8CAA",
+  "intensity": 0.28
+ },
+ "sky": {
+  "top": "#03070F",
+  "bottom": "#33445E",
+  "mid": "#0E1A2E",
+  "piece": "sky_grad_M1",
+  "glow": "#5A6E8E",
+  "glowAlpha": 0.18,
+  "stars": "#EEF4FF",
+  "starsAlpha": 0.6,
+  "cloudTint": "#141C2C",
+  "moonDisc": "#DDE4EE",
+  "moonY": 4.6,
+  "note": "tints over the shared sky pieces: gradient stops top/mid/bottom (sky_grad), glow = sky_horizon_glow tint + alpha, stars = sky_stars tint + additive alpha, cloudTint = sky_cloud_* tint, moonDisc / moonY = sky_moon tint and height (m)"
+ },
+ "fog": {
+  "color": "#8C9AB0",
+  "ground": 0.75,
+  "bank": 0.4,
+  "layers": [
+   {
+    "layer": "ground_wisps",
+    "drift": 0.06,
+    "alpha": 0.55,
+    "noise": 0.4,
+    "dir": -1,
+    "parallax": 1.0,
+    "y": [
+     0.0,
+     0.25
+    ],
+    "pieces": "fog_ground_0..7"
+   },
+   {
+    "layer": "bank_near",
+    "drift": 0.12,
+    "alpha": 0.55,
+    "noise": 1.2,
+    "dir": -1,
+    "parallax": 0.5,
+    "y": 0.0,
+    "pieces": "fog_bank_0",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "bank_far",
+    "drift": 0.05,
+    "alpha": 0.65,
+    "noise": 1.5,
+    "dir": -1,
+    "parallax": 0.2,
+    "y": 0.0,
+    "pieces": "fog_bank_1",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "bank_low",
+    "drift": 0.09,
+    "alpha": 0.36,
+    "noise": 0.8,
+    "dir": -1,
+    "parallax": 0.8,
+    "y": -0.1,
+    "pieces": "fog_bank_2",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "far_haze",
+    "drift": 0.0,
+    "alpha": 0.55,
+    "noise": 0.0,
+    "dir": -1,
+    "parallax": 0.12,
+    "y": -0.4,
+    "pieces": "fog_haze"
+   }
+  ],
+  "layerTint": {
+   "far": "#3A4558",
+   "mid": "#1E2532",
+   "near": "#262D3A"
+  },
+  "layerFog": {
+   "far": 0.45,
+   "mid": 0.32,
+   "near": 0.22
+  },
+  "backRow": {
+   "tintMul": [
+    0.4,
+    0.44,
+    0.58
+   ],
+   "fogMul": 0.22,
+   "note": "back-row structures (parallax 0.6)"
+  }
+ },
+ "lanterns": {
+  "lantern_post": {
+   "color": "#FFB070",
+   "intensity": 1.05,
+   "radius": 3.5
+  },
+  "lantern_hanging": {
+   "color": "#FFA45C",
+   "intensity": 0.9,
+   "radius": 2.9
+  },
+  "lampada": {
+   "color": "#FF5A36",
+   "intensity": 0.5,
+   "radius": 1.45
+  },
+  "lantern_broken": {
+   "color": "#FFA45C",
+   "intensity": 0.0,
+   "radius": 0.0
+  },
+  "flickerI": 0.13,
+  "flickerR": 0.04,
+  "flickerHz": [
+   1.7,
+   4.3,
+   9.7
+  ],
+  "flickerWeights": [
+   0.55,
+   0.3,
+   0.15
+  ]
+ },
+ "bloom": 0.4,
+ "units": "colours sRGB hex; intensity as Light2D intensity; radius / height in m"
+}

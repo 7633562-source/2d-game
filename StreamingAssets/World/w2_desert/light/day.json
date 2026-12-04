@@ -1,0 +1,93 @@
+{
+ "slot": "day",
+ "title": "desert day - a warm low sun, pale sand haze, thin high cloud",
+ "moon": {
+  "color": "#FFE7C0",
+  "intensity": 1.25,
+  "radius": 18.0,
+  "height": 7.0,
+  "innerRadius": 2.5,
+  "falloff": 0.75
+ },
+ "global": {
+  "color": "#FFE3C4",
+  "intensity": 0.72
+ },
+ "sky": {
+  "top": "#8FB6CE",
+  "bottom": "#F3DCB4",
+  "mid": "#CFD9D2",
+  "piece": "sky_grad_M1",
+  "glow": "#FFE0B0",
+  "glowAlpha": 0.55,
+  "stars": "#FFFFFF",
+  "starsAlpha": 0.0,
+  "cloudTint": "#F2E3C8",
+  "moonDisc": "#FFF2D2",
+  "moonY": 5.0
+ },
+ "fog": {
+  "color": "#EAD6B0",
+  "ground": 0.45,
+  "bank": 0.3,
+  "layers": [
+   {
+    "layer": "ground_wisps",
+    "drift": 0.08,
+    "alpha": 0.28,
+    "noise": 0.5,
+    "dir": -1,
+    "parallax": 1.0,
+    "y": [
+     0.0,
+     0.22
+    ],
+    "pieces": "fog_ground_0..7"
+   },
+   {
+    "layer": "bank_near",
+    "drift": 0.1,
+    "alpha": 0.22,
+    "noise": 1.0,
+    "dir": -1,
+    "parallax": 0.5,
+    "y": 0.0,
+    "pieces": "fog_bank_0",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "far_haze",
+    "drift": 0.0,
+    "alpha": 0.3,
+    "noise": 0.0,
+    "dir": -1,
+    "parallax": 0.12,
+    "y": -0.3,
+    "pieces": "fog_haze"
+   }
+  ],
+  "layerTint": {
+   "far": "#C9C0AC",
+   "mid": "#8C8674",
+   "near": "#6E6A5C"
+  },
+  "layerFog": {
+   "far": 0.5,
+   "mid": 0.35,
+   "near": 0.2
+  },
+  "backRow": {
+   "tintMul": [
+    0.86,
+    0.78,
+    0.66
+   ],
+   "fogMul": 0.2,
+   "note": "dune banks and far rocks (parallax 0.6)"
+  }
+ },
+ "bloom": {
+  "strength": 0.05
+ },
+ "units": "colours #RRGGBB; heights and radii in metres"
+}

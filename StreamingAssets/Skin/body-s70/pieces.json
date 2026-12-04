@@ -1,0 +1,193 @@
+{
+ "ppm_1x": 542.775,
+ "ppm_4x": 2171.1,
+ "frame": "stand pose, side view facing right (+x), metres, y up from the sole",
+ "pivot_units": "pixels from the image's top-left, 1x (multiply by 4 for 4x)",
+ "joints_m": {
+  "pelvis": [
+   0,
+   0.90465
+  ],
+  "hip": [
+   -0.0148,
+   0.90465
+  ],
+  "knee": [
+   -0.0148,
+   0.47465
+  ],
+  "ankle": [
+   -0.0148,
+   0.04465
+  ],
+  "lumbar": [
+   0,
+   1.06465
+  ],
+  "neck": [
+   0,
+   1.40465
+  ],
+  "head": [
+   0,
+   1.49465
+  ],
+  "shoulder": [
+   -0.032,
+   1.385
+  ],
+  "elbow": [
+   -0.032,
+   1.055
+  ],
+  "wrist": [
+   -0.032,
+   0.795
+  ]
+ },
+ "tree": {
+  "pelvis": [
+   null,
+   "pelvis"
+  ],
+  "torso": [
+   "pelvis",
+   "lumbar"
+  ],
+  "neck": [
+   "torso",
+   "neck"
+  ],
+  "head": [
+   "neck",
+   "head"
+  ],
+  "thigh": [
+   "pelvis",
+   "hip"
+  ],
+  "shin": [
+   "thigh",
+   "knee"
+  ],
+  "foot": [
+   "shin",
+   "ankle"
+  ],
+  "upper": [
+   "torso",
+   "shoulder"
+  ],
+  "lower": [
+   "upper",
+   "elbow"
+  ],
+  "hand": [
+   "lower",
+   "wrist"
+  ]
+ },
+ "draw_order_bottom_to_top": [
+  "far shin",
+  "far foot",
+  "far thigh",
+  "far lower",
+  "far hand",
+  "far upper",
+  "neck",
+  "pelvis",
+  "near shin",
+  "near foot",
+  "near thigh",
+  "torso",
+  "head",
+  "near lower",
+  "near hand",
+  "near upper"
+ ],
+ "far_limbs": "same images as the near ones",
+ "status": {
+  "thigh": "approved",
+  "shin": "approved",
+  "foot": "approved",
+  "pelvis": "draft (owner has not approved)",
+  "torso": "draft (owner has not approved)",
+  "neck": "draft (owner has not approved)",
+  "head": "draft (owner has not approved)",
+  "upper": "draft (owner has not approved)",
+  "lower": "draft (owner has not approved)",
+  "hand": "draft (owner has not approved)"
+ },
+ "pieces": {
+  "shin": {
+   "pivot_1x": [
+    51.022,
+    40.858
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/b_leg1/pieces_1x"
+  },
+  "foot": {
+   "pivot_1x": [
+    40.022,
+    28.812
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m21c/pieces_1x"
+  },
+  "thigh": {
+   "pivot_1x": [
+    68.022,
+    60.465
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m21c/pieces_1x"
+  },
+  "pelvis": {
+   "pivot_1x": [
+    79.989,
+    144.465
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m21c/pieces_1x"
+  },
+  "torso": {
+   "pivot_1x": [
+    80.989,
+    232.621
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m21c/pieces_1x"
+  },
+  "neck": {
+   "pivot_1x": [
+    49.989,
+    96.077
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m21c/pieces_1x"
+  },
+  "head": {
+   "pivot_1x": [
+    68.988,
+    136.227
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m21c/pieces_1x"
+  },
+  "upper": {
+   "pivot_1x": [
+    43.62,
+    42.743
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/b_arm10/pieces_1x"
+  },
+  "lower": {
+   "pivot_1x": [
+    31.62,
+    30.858
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/b_arm10/pieces_1x"
+  },
+  "hand": {
+   "pivot_1x": [
+    27.62,
+    17.761
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/b_arm10/pieces_1x"
+  }
+ }
+}

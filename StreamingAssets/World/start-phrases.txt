@@ -1,0 +1,8 @@
+# start-phrases.txt - the hero's phrases on the start screen (world W1).
+# One phrase per line, UTF-8. The owner edits this file; a line starting with "#" is a comment.
+# Missing or empty file = the same five phrases built into StartScreenPhrases.cs.
+Я готов к путешествию
+Когда отправляемся?
+Дорогу осилит идущий
+Ну что, в путь?
+Новые миры ждут

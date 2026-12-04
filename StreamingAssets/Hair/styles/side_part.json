@@ -1,0 +1,107 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "side_part",
+  "name": "side_part",
+  "nameRu": "боковой пробор",
+  "tags": [
+    "medium"
+  ],
+  "comment": "7.5 cm combed over (B 3.4: no sag-free pre-load, it settles), under 15 mm static",
+  "color": {
+    "root": [
+      0.36,
+      0.27,
+      0.17
+    ],
+    "tip": [
+      0.52,
+      0.41,
+      0.27
+    ]
+  },
+  "mass": {
+    "alpha": 1.0,
+    "volume": 0.008
+  },
+  "hairline": 0.6,
+  "layers": [
+    {
+      "id": "top",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          30,
+          205
+        ],
+        "rho": [
+          0.6,
+          1.0
+        ]
+      },
+      "strands": 720,
+      "guides": 16,
+      "points": 6,
+      "length": {
+        "m": 0.075,
+        "jitter": 0.2
+      },
+      "dir": {
+        "flow": 0.78,
+        "lift": 0.25,
+        "jitter": 0.12
+      },
+      "shape": {
+        "bend": 0.4
+      },
+      "clump": {
+        "strength": 0.3
+      },
+      "width": [
+        0.003,
+        0.0009
+      ],
+      "alpha": 0.88,
+      "tone": 1.0,
+      "sagFree": 0
+    },
+    {
+      "id": "under",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          150,
+          218
+        ],
+        "rho": [
+          0.5,
+          1.0
+        ]
+      },
+      "strands": 320,
+      "guides": 0,
+      "points": 4,
+      "length": {
+        "m": 0.015,
+        "jitter": 0.25
+      },
+      "dir": {
+        "flow": 0.6,
+        "lift": 0.4,
+        "jitter": 0.18
+      },
+      "shape": {
+        "bend": 0.2
+      },
+      "clump": {
+        "strength": 0.15
+      },
+      "width": [
+        0.0024,
+        0.0008
+      ],
+      "alpha": 0.85,
+      "tone": 1.0
+    }
+  ]
+}

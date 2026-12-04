@@ -1,0 +1,1299 @@
+{
+ "ppm": 542.775,
+ "units": "metres; pivot_1x and joint points = px from the image top-left at 1x",
+ "frame": "side view, x right, y up, y = 0 = the walk line; sockets_m are in the piece's own frame",
+ "grading": "pieces are neutral-lit albedo; each mood grades them with layer tints + Light2D",
+ "location": {
+  "name": "desert",
+  "set": "w2_desert",
+  "note": "W2 location 1: loose sand on the walk line, dune banks, sandstone, cacti. The sand's contact band is the launcher's -sandSlip over this location's span."
+ },
+ "pieces": {
+  "gnd_top_0": {
+   "file": "pieces_1x/gnd_top_0.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    24.0
+   ],
+   "size_m": [
+    0.499,
+    0.544
+   ],
+   "size_px_1x": [
+    271,
+    295
+   ],
+   "note": "sand crest tile; the walk line is 24 px below the top"
+  },
+  "gnd_top_1": {
+   "file": "pieces_1x/gnd_top_1.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    24.0
+   ],
+   "size_m": [
+    0.499,
+    0.544
+   ],
+   "size_px_1x": [
+    271,
+    295
+   ],
+   "note": "sand crest tile; the walk line is 24 px below the top"
+  },
+  "gnd_top_2": {
+   "file": "pieces_1x/gnd_top_2.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    24.0
+   ],
+   "size_m": [
+    0.499,
+    0.544
+   ],
+   "size_px_1x": [
+    271,
+    295
+   ],
+   "note": "sand crest tile; the walk line is 24 px below the top"
+  },
+  "gnd_top_3": {
+   "file": "pieces_1x/gnd_top_3.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    24.0
+   ],
+   "size_m": [
+    0.499,
+    0.544
+   ],
+   "size_px_1x": [
+    271,
+    295
+   ],
+   "note": "sand crest tile; the walk line is 24 px below the top"
+  },
+  "gnd_fill_0": {
+   "file": "pieces_1x/gnd_fill_0.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "sand fill tile"
+  },
+  "gnd_fill_1": {
+   "file": "pieces_1x/gnd_fill_1.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "sand fill tile"
+  },
+  "gnd_fill_2": {
+   "file": "pieces_1x/gnd_fill_2.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "sand fill tile"
+  },
+  "gnd_fill_3": {
+   "file": "pieces_1x/gnd_fill_3.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "sand fill tile"
+  },
+  "gnd_accent_stone": {
+   "file": "pieces_1x/gnd_accent_stone.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "fill tile with a buried sandstone pebble"
+  },
+  "gnd_accent_bone": {
+   "file": "pieces_1x/gnd_accent_bone.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "fill tile with a buried bone"
+  },
+  "gnd_accent_root": {
+   "file": "pieces_1x/gnd_accent_root.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "fill tile with a dry root"
+  },
+  "gnd_cap_left_top": {
+   "file": "pieces_1x/gnd_cap_left_top.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    24.0
+   ],
+   "size_m": [
+    0.499,
+    0.544
+   ],
+   "size_px_1x": [
+    271,
+    295
+   ],
+   "note": "left end cap (top row)"
+  },
+  "gnd_cap_left_fill": {
+   "file": "pieces_1x/gnd_cap_left_fill.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "left end cap (fill)"
+  },
+  "gnd_cap_right_top": {
+   "file": "pieces_1x/gnd_cap_right_top.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    24.0
+   ],
+   "size_m": [
+    0.499,
+    0.544
+   ],
+   "size_px_1x": [
+    271,
+    295
+   ],
+   "note": "right end cap (top row)"
+  },
+  "gnd_cap_right_fill": {
+   "file": "pieces_1x/gnd_cap_right_fill.png",
+   "role": "ground",
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "size_m": [
+    0.499,
+    0.499
+   ],
+   "size_px_1x": [
+    271,
+    271
+   ],
+   "note": "right end cap (fill)"
+  },
+  "dune_near": {
+   "file": "pieces_1x/dune_near.png",
+   "role": "tree",
+   "pivot_1x": [
+    480.0,
+    288.0
+   ],
+   "size_m": [
+    7.075,
+    2.122
+   ],
+   "size_px_1x": [
+    960,
+    288
+   ],
+   "note": "near dune bank behind the walk line",
+   "sink_m": 0.0
+  },
+  "dune_mid": {
+   "file": "pieces_1x/dune_mid.png",
+   "role": "tree",
+   "pivot_1x": [
+    600.0,
+    228.0
+   ],
+   "size_m": [
+    8.843,
+    1.68
+   ],
+   "size_px_1x": [
+    1200,
+    228
+   ],
+   "note": "mid dune bank",
+   "sink_m": 0.0
+  },
+  "dune_far": {
+   "file": "pieces_1x/dune_far.png",
+   "role": "tree",
+   "pivot_1x": [
+    960.0,
+    192.0
+   ],
+   "size_m": [
+    14.15,
+    1.415
+   ],
+   "size_px_1x": [
+    1920,
+    192
+   ],
+   "note": "far dune horizon",
+   "sink_m": 0.0
+  },
+  "rock_a": {
+   "file": "pieces_1x/rock_a.png",
+   "role": "structure",
+   "pivot_1x": [
+    705.5,
+    814.0
+   ],
+   "size_m": [
+    6.759,
+    3.899
+   ],
+   "size_px_1x": [
+    1411,
+    814
+   ],
+   "note": "sandstone boulder",
+   "sink_m": 0.05
+  },
+  "rock_b": {
+   "file": "pieces_1x/rock_b.png",
+   "role": "structure",
+   "pivot_1x": [
+    434.0,
+    488.0
+   ],
+   "size_m": [
+    4.158,
+    2.338
+   ],
+   "size_px_1x": [
+    868,
+    488
+   ],
+   "note": "smaller sandstone boulder",
+   "sink_m": 0.05
+  },
+  "rock_flat": {
+   "file": "pieces_1x/rock_flat.png",
+   "role": "structure",
+   "pivot_1x": [
+    192.0,
+    108.0
+   ],
+   "size_m": [
+    1.698,
+    0.478
+   ],
+   "size_px_1x": [
+    384,
+    108
+   ],
+   "note": "flat sandstone slab",
+   "sink_m": 0.04
+  },
+  "cactus_a": {
+   "file": "pieces_1x/cactus_a.png",
+   "role": "structure",
+   "pivot_1x": [
+    78.0,
+    408.0
+   ],
+   "size_m": [
+    1.035,
+    2.706
+   ],
+   "size_px_1x": [
+    156,
+    408
+   ],
+   "note": "saguaro cactus",
+   "sink_m": 0.03
+  },
+  "cactus_b": {
+   "file": "pieces_1x/cactus_b.png",
+   "role": "structure",
+   "pivot_1x": [
+    66.0,
+    252.0
+   ],
+   "size_m": [
+    0.827,
+    1.579
+   ],
+   "size_px_1x": [
+    132,
+    252
+   ],
+   "note": "young cactus",
+   "sink_m": 0.03
+  },
+  "dry_bush_a": {
+   "file": "pieces_1x/dry_bush_a.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    96.0,
+    120.0
+   ],
+   "size_m": [
+    0.707,
+    0.442
+   ],
+   "size_px_1x": [
+    192,
+    120
+   ],
+   "note": "dry desert scrub",
+   "sink_m": 0.0
+  },
+  "dry_bush_b": {
+   "file": "pieces_1x/dry_bush_b.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    78.0,
+    96.0
+   ],
+   "size_m": [
+    0.575,
+    0.354
+   ],
+   "size_px_1x": [
+    156,
+    96
+   ],
+   "note": "smaller dry scrub",
+   "sink_m": 0.0
+  },
+  "skull_ram": {
+   "file": "pieces_1x/skull_ram.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    57.0,
+    86.0
+   ],
+   "size_m": [
+    0.378,
+    0.285
+   ],
+   "size_px_1x": [
+    114,
+    86
+   ],
+   "note": "ram skull on the sand",
+   "sink_m": 0.01
+  },
+  "sand_ripple": {
+   "file": "pieces_1x/sand_ripple.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    240.0,
+    74.0
+   ],
+   "size_m": [
+    3.007,
+    0.464
+   ],
+   "size_px_1x": [
+    480,
+    74
+   ],
+   "note": "wind ripple strip",
+   "sink_m": 0.0
+  },
+  "tuft_dry_0": {
+   "file": "pieces_1x/tuft_dry_0.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    64.0,
+    164.0
+   ],
+   "size_m": [
+    0.236,
+    0.302
+   ],
+   "size_px_1x": [
+    128,
+    164
+   ],
+   "note": "dry tuft, pivot at the root"
+  },
+  "tuft_dry_1": {
+   "file": "pieces_1x/tuft_dry_1.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    64.0,
+    164.0
+   ],
+   "size_m": [
+    0.236,
+    0.302
+   ],
+   "size_px_1x": [
+    128,
+    164
+   ],
+   "note": "dry tuft, pivot at the root"
+  },
+  "tuft_dry_2": {
+   "file": "pieces_1x/tuft_dry_2.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    64.0,
+    164.0
+   ],
+   "size_m": [
+    0.236,
+    0.302
+   ],
+   "size_px_1x": [
+    128,
+    164
+   ],
+   "note": "dry tuft, pivot at the root"
+  },
+  "tuft_dry_3": {
+   "file": "pieces_1x/tuft_dry_3.png",
+   "role": "foreground-decor",
+   "pivot_1x": [
+    64.0,
+    164.0
+   ],
+   "size_m": [
+    0.236,
+    0.302
+   ],
+   "size_px_1x": [
+    128,
+    164
+   ],
+   "note": "dry tuft, pivot at the root"
+  },
+  "sh_soft": {
+   "file": "pieces_1x/sh_soft.png",
+   "role": "shadow",
+   "pivot_1x": [
+    96.0,
+    32.0
+   ],
+   "size_m": [
+    1.6,
+    0.5
+   ],
+   "size_px_1x": [
+    192,
+    64
+   ],
+   "note": "soft contact shadow, pivot at its centre"
+  },
+  "sky_grad_M1": {
+   "file": "pieces_1x/sky_grad_M1.png",
+   "role": "sky",
+   "pivot_1x": [
+    0.0,
+    256.0
+   ],
+   "size_m": [
+    0.219,
+    7.0
+   ],
+   "size_px_1x": [
+    8,
+    256
+   ],
+   "ppm_override": 36.571,
+   "parallax": 0.0,
+   "note": "8x256 gradient; stretch to the camera (7 m tall); per mood"
+  },
+  "sky_horizon_glow": {
+   "file": "pieces_1x/sky_horizon_glow.png",
+   "role": "sky",
+   "pivot_1x": [
+    256.0,
+    128.0
+   ],
+   "size_m": [
+    7.546,
+    2.83
+   ],
+   "size_px_1x": [
+    512,
+    192
+   ],
+   "ppm_override": 67.847,
+   "parallax": 0.02,
+   "note": "far horizon glow, tint per mood, additive; stretch in x"
+  },
+  "sky_stars": {
+   "file": "pieces_1x/sky_stars.png",
+   "role": "sky",
+   "pivot_1x": [
+    0.0,
+    256.0
+   ],
+   "size_m": [
+    1.887,
+    1.887
+   ],
+   "size_px_1x": [
+    256,
+    256
+   ],
+   "ppm_override": 135.694,
+   "parallax": 0.01,
+   "tile_m": [
+    3.7732025240661415,
+    3.7732025240661415
+   ],
+   "note": "tileable star field, 256 px tile at the same star density (r6); additive or alpha"
+  },
+  "sky_moon": {
+   "file": "pieces_1x/sky_moon.png",
+   "role": "sky",
+   "pivot_1x": [
+    122.0,
+    122.0
+   ],
+   "size_m": [
+    0.899,
+    0.899
+   ],
+   "size_px_1x": [
+    244,
+    244
+   ],
+   "ppm_override": 271.387,
+   "parallax": 0.01,
+   "note": "moon 0.9 m on screen; M1 white, M2 pale green, M3 hidden or blood red"
+  },
+  "sky_moon_halo": {
+   "file": "pieces_1x/sky_moon_halo.png",
+   "role": "sky",
+   "pivot_1x": [
+    192.0,
+    192.0
+   ],
+   "size_m": [
+    2.83,
+    2.83
+   ],
+   "size_px_1x": [
+    384,
+    384
+   ],
+   "ppm_override": 135.694,
+   "parallax": 0.01,
+   "note": "faint moon halo, additive, tint = moon light colour"
+  },
+  "sky_cloud_0": {
+   "file": "pieces_1x/sky_cloud_0.png",
+   "role": "sky",
+   "pivot_1x": [
+    169.5,
+    111.2
+   ],
+   "size_m": [
+    4.997,
+    3.279
+   ],
+   "size_px_1x": [
+    339,
+    223
+   ],
+   "ppm_override": 67.847,
+   "parallax": 0.03,
+   "note": "cloud, generated on its own; grey, tint per mood; drift 0.02-0.05 m/s; half resolution (soft, r6)"
+  },
+  "sky_cloud_1": {
+   "file": "pieces_1x/sky_cloud_1.png",
+   "role": "sky",
+   "pivot_1x": [
+    203.5,
+    83.2
+   ],
+   "size_m": [
+    5.999,
+    2.454
+   ],
+   "size_px_1x": [
+    407,
+    167
+   ],
+   "ppm_override": 67.847,
+   "parallax": 0.03,
+   "note": "cloud, generated on its own; grey, tint per mood; drift 0.02-0.05 m/s; half resolution (soft, r6)"
+  },
+  "sky_cloud_2": {
+   "file": "pieces_1x/sky_cloud_2.png",
+   "role": "sky",
+   "pivot_1x": [
+    271.5,
+    181.5
+   ],
+   "size_m": [
+    4.002,
+    2.675
+   ],
+   "size_px_1x": [
+    543,
+    363
+   ],
+   "ppm_override": 135.694,
+   "parallax": 0.03,
+   "note": "cloud, generated on its own; grey, tint per mood; drift 0.02-0.05 m/s"
+  },
+  "fog_ground_0": {
+   "file": "pieces_1x/fog_ground_0.png",
+   "role": "fog",
+   "pivot_1x": [
+    58.0,
+    33.0
+   ],
+   "size_m": [
+    1.71,
+    0.575
+   ],
+   "size_px_1x": [
+    116,
+    39
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_ground_1": {
+   "file": "pieces_1x/fog_ground_1.png",
+   "role": "fog",
+   "pivot_1x": [
+    49.0,
+    36.0
+   ],
+   "size_m": [
+    1.444,
+    0.619
+   ],
+   "size_px_1x": [
+    98,
+    42
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_ground_2": {
+   "file": "pieces_1x/fog_ground_2.png",
+   "role": "fog",
+   "pivot_1x": [
+    38.5,
+    35.0
+   ],
+   "size_m": [
+    1.135,
+    0.604
+   ],
+   "size_px_1x": [
+    77,
+    41
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_ground_3": {
+   "file": "pieces_1x/fog_ground_3.png",
+   "role": "fog",
+   "pivot_1x": [
+    43.0,
+    29.0
+   ],
+   "size_m": [
+    1.268,
+    0.516
+   ],
+   "size_px_1x": [
+    86,
+    35
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_ground_4": {
+   "file": "pieces_1x/fog_ground_4.png",
+   "role": "fog",
+   "pivot_1x": [
+    34.0,
+    35.0
+   ],
+   "size_m": [
+    1.002,
+    0.604
+   ],
+   "size_px_1x": [
+    68,
+    41
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_ground_5": {
+   "file": "pieces_1x/fog_ground_5.png",
+   "role": "fog",
+   "pivot_1x": [
+    55.5,
+    34.0
+   ],
+   "size_m": [
+    1.636,
+    0.59
+   ],
+   "size_px_1x": [
+    111,
+    40
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_ground_6": {
+   "file": "pieces_1x/fog_ground_6.png",
+   "role": "fog",
+   "pivot_1x": [
+    32.5,
+    38.0
+   ],
+   "size_m": [
+    0.958,
+    0.649
+   ],
+   "size_px_1x": [
+    65,
+    44
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_ground_7": {
+   "file": "pieces_1x/fog_ground_7.png",
+   "role": "fog",
+   "pivot_1x": [
+    59.5,
+    29.0
+   ],
+   "size_m": [
+    1.754,
+    0.516
+   ],
+   "size_px_1x": [
+    119,
+    35
+   ],
+   "ppm_override": 67.847,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "knee-high ground wisp; scatter many, drift per fog[] ground_wisps"
+  },
+  "fog_bank_0": {
+   "file": "pieces_1x/fog_bank_0.png",
+   "role": "fog",
+   "pivot_1x": [
+    0.0,
+    108.0
+   ],
+   "size_m": [
+    5.999,
+    1.592
+   ],
+   "size_px_1x": [
+    407,
+    108
+   ],
+   "ppm_override": 67.847,
+   "tile_period_m": 6.0,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "x-tileable fog bank, pivot bottom-left"
+  },
+  "fog_bank_1": {
+   "file": "pieces_1x/fog_bank_1.png",
+   "role": "fog",
+   "pivot_1x": [
+    0.0,
+    135.0
+   ],
+   "size_m": [
+    5.999,
+    1.99
+   ],
+   "size_px_1x": [
+    407,
+    135
+   ],
+   "ppm_override": 67.847,
+   "tile_period_m": 6.0,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "x-tileable fog bank, pivot bottom-left"
+  },
+  "fog_bank_2": {
+   "file": "pieces_1x/fog_bank_2.png",
+   "role": "fog",
+   "pivot_1x": [
+    0.0,
+    61.0
+   ],
+   "size_m": [
+    5.999,
+    0.899
+   ],
+   "size_px_1x": [
+    407,
+    61
+   ],
+   "ppm_override": 67.847,
+   "tile_period_m": 6.0,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "x-tileable fog bank, pivot bottom-left"
+  },
+  "fog_haze": {
+   "file": "pieces_1x/fog_haze.png",
+   "role": "fog",
+   "pivot_1x": [
+    4.0,
+    256.0
+   ],
+   "size_m": [
+    0.125,
+    4.0
+   ],
+   "size_px_1x": [
+    8,
+    256
+   ],
+   "ppm_override": 64.0,
+   "blend": "alpha, tint = mood fog colour",
+   "note": "far haze gradient, 4 m tall; stretch x to the screen width; pivot bottom"
+  }
+ },
+ "assemblies": {
+  "note": "desert growth: dune banks and rock outcrops ride the tree row, scrub the bush row, dry tufts the ground cover",
+  "trees": {
+   "dune_bank": [
+    {
+     "node": "n0",
+     "name": "dune_near",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "dune_bank_2": [
+    {
+     "node": "n0",
+     "name": "dune_mid",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "dune_horizon": [
+    {
+     "node": "n0",
+     "name": "dune_far",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "rock_single": [
+    {
+     "node": "sh",
+     "name": "sh_soft",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": -1,
+     "sx": 0.95,
+     "sy": 0.8,
+     "tint": [
+      0.26,
+      0.22,
+      0.18
+     ]
+    },
+    {
+     "node": "n0",
+     "name": "rock_a",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "rock_pair": [
+    {
+     "node": "sh",
+     "name": "sh_soft",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": -1,
+     "sx": 1.25,
+     "sy": 0.9,
+     "tint": [
+      0.26,
+      0.22,
+      0.18
+     ]
+    },
+    {
+     "node": "n0",
+     "name": "rock_a",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    },
+    {
+     "node": "n1",
+     "name": "rock_b",
+     "parent": "n0",
+     "angle_deg": -3.0,
+     "mirror": 0,
+     "z": 0,
+     "joint_in_parent_m": [
+      0.75,
+      0.0
+     ]
+    }
+   ],
+   "rock_slab": [
+    {
+     "node": "sh",
+     "name": "sh_soft",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": -1,
+     "sx": 1.45,
+     "sy": 0.6,
+     "tint": [
+      0.26,
+      0.22,
+      0.18
+     ]
+    },
+    {
+     "node": "n0",
+     "name": "rock_flat",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "cactus_saguaro": [
+    {
+     "node": "sh",
+     "name": "sh_soft",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": -1,
+     "sx": 0.7,
+     "sy": 0.5,
+     "tint": [
+      0.26,
+      0.22,
+      0.18
+     ]
+    },
+    {
+     "node": "n0",
+     "name": "cactus_a",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "cactus_pair": [
+    {
+     "node": "sh",
+     "name": "sh_soft",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": -1,
+     "sx": 0.95,
+     "sy": 0.6,
+     "tint": [
+      0.26,
+      0.22,
+      0.18
+     ]
+    },
+    {
+     "node": "n0",
+     "name": "cactus_a",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    },
+    {
+     "node": "n1",
+     "name": "cactus_b",
+     "parent": "n0",
+     "angle_deg": -5.0,
+     "mirror": 1,
+     "z": 0,
+     "joint_in_parent_m": [
+      0.42,
+      0.04
+     ]
+    }
+   ],
+   "cactus_small": [
+    {
+     "node": "sh",
+     "name": "sh_soft",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": -1,
+     "sx": 0.6,
+     "sy": 0.4,
+     "tint": [
+      0.26,
+      0.22,
+      0.18
+     ]
+    },
+    {
+     "node": "n0",
+     "name": "cactus_b",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ]
+  },
+  "bushes": {
+   "scrub_a": [
+    {
+     "node": "n0",
+     "name": "dry_bush_a",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "scrub_b": [
+    {
+     "node": "n0",
+     "name": "dry_bush_b",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "scrub_c": [
+    {
+     "node": "n0",
+     "name": "dry_bush_a",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0,
+     "sx": 0.8,
+     "sy": 0.8
+    }
+   ],
+   "skull": [
+    {
+     "node": "n0",
+     "name": "skull_ram",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ]
+  },
+  "grass": {
+   "tuft_dry_0": [
+    {
+     "node": "n0",
+     "name": "tuft_dry_0",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "tuft_dry_1": [
+    {
+     "node": "n0",
+     "name": "tuft_dry_1",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "tuft_dry_2": [
+    {
+     "node": "n0",
+     "name": "tuft_dry_2",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ],
+   "tuft_dry_3": [
+    {
+     "node": "n0",
+     "name": "tuft_dry_3",
+     "parent": "",
+     "angle_deg": 0.0,
+     "mirror": 0,
+     "z": 0
+    }
+   ]
+  }
+ },
+ "structures": {
+  "note": "the desert carries no graves, lanterns or gate; the block exists so the layout builds",
+  "items": {
+   "rock_outcrop": [
+    {
+     "piece": "rock_a",
+     "x_m": 0.0,
+     "y_m": 0.0,
+     "z": 0
+    },
+    {
+     "piece": "rock_flat",
+     "x_m": 0.9,
+     "y_m": 0.0,
+     "z": 1
+    }
+   ]
+  }
+ },
+ "lights": {
+  "moon": {
+   "type": "key",
+   "color": "#FFE2B4",
+   "intensity": 1.25,
+   "radius": 18.0,
+   "height": 7.0,
+   "inner_radius_m": 2.5,
+   "falloff": 0.75,
+   "per_mood": {
+    "M1": {
+     "slot": "day"
+    }
+   },
+   "note": "the desert's sun, read as the level's one key light"
+  }
+ },
+ "wind": {
+  "dir": -1,
+  "strength": 0.1,
+  "gust": {
+   "speed": 1.2,
+   "wavelength": 6.0,
+   "amp": 0.8
+  },
+  "swayAmp": 0.18,
+  "swayHz": 0.45,
+  "kPerM": 0.8
+ }
+}

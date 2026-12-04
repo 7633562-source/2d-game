@@ -1,0 +1,95 @@
+{
+ "ppm": 542.775,
+ "crystal": {
+  "file": "crystal.png",
+  "pivot_1x": [
+   80,
+   500
+  ]
+ },
+ "glow": {
+  "file": "glow.png",
+  "pivot_1x": [
+   488.0,
+   873.323
+  ],
+  "blend": "additive unlit (SrcAlpha One)"
+ },
+ "layers": {
+  "note": "req-1740 (designer 20.11): draw order rear (lit) < crystal (unlit) < core (unlit, additive) < front (lit) < glow (additive); every layer shares crystal.png's canvas and pivot 80,500",
+  "rear": "rear.png",
+  "crystal": "crystal.png is the gem only (the staff is in rear.png); emissive part = crystal_core.png",
+  "core": "crystal_core.png",
+  "front": "front.png",
+  "sorting": { "rear": 17, "crystal": 18, "core": 19, "front": 20, "glow": 21 }
+ },
+ "core_m": [
+  0.0,
+  0.7099
+ ],
+ "light": {
+  "key": {
+   "shape": "spot360",
+   "blend": "multiply",
+   "colour": "#4FA8FF",
+   "intensity": 1.2,
+   "inner_m": 0.35,
+   "outer_m": 3.9,
+   "falloff_strength": 0.8,
+   "volumetric": 0.08,
+   "shadows": false
+  },
+  "core": {
+   "shape": "spot360",
+   "blend": "additive",
+   "colour": "#CFE8FF",
+   "intensity": 0.8,
+   "inner_m": 0.05,
+   "outer_m": 0.7
+  },
+  "global": "none; camera background #000000",
+  "charFill": {
+   "note": "req-1740: a Global light on the character rendering layer only - the man stays visible outside the crystal's dome, the floor and the backdrop stay black there",
+   "colour": "#8FA6C8",
+   "intensity": 0.22,
+   "layer": 1
+  },
+  "flicker": {
+   "perlin_hz": 0.5,
+   "perlin_amp": 0.04,
+   "note": "small irregularity on top of the pulse"
+  },
+  "pulse": {
+   "hz": 0.6,
+   "min": 0.8,
+   "max": 1.0,
+   "shape": "smooth, faster rise than fall",
+   "applies_to": [
+    "key intensity",
+    "core intensity",
+    "glow alpha"
+   ],
+   "note": "owner tg 553: the glow must pulse; crystal shimmer + glints come as art in hub-crystal r2",
+   "rise_frac": 0.35
+  }
+ },
+ "floor": {
+  "note": "req-1740 stopgap: the W1 dirt tile strip under the hub, flat and untextured in colour, no grass edge; black beyond the dome is intended",
+  "tint": "#2A3038",
+  "grass": false
+ },
+ "link": {
+  "note": "req-1715: the crystal link. Streams run from the core to the chest and the hands; the art drop in StreamingAssets/World/hub/link/ replaces the placeholder lines when it is there",
+  "colour": "#4FA8FF",
+  "count": 4,
+  "width_m": 0.02,
+  "wobble_m": 0.05,
+  "art_dir": "link"
+ },
+ "worlds": {
+  "note": "req-1715: the world-select window. open=false greys the row closed; spawn_x is the range start_x is drawn from on entry",
+  "world1": { "name": "Мёртвая долина", "open": true, "spawn_x": [-6, 6] },
+  "world2": { "name": "Стеклянная пустошь", "open": false, "spawn_x": [-8, 8] },
+  "world3": { "name": "мир 3", "open": false, "spawn_x": [-6, 6] }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "policyFile": "ow752test",
+  "policyV8": 1,
+  "stand0": 1,
+  "solo": 2,
+  "periodByV": 1,
+  "ramp": 0.006,
+  "rampCos": 1,
+  "keyDrive": 1,
+  "keyAcc": 0.3,
+  "keyVmax": 1.15,
+  "elbowGain": 0,
+  "elbowK": 10,
+  "elbowC": 1,
+  "elbowQ0": -20,
+  "headK": 60,
+  "headC": 4,
+  "shoulderGain": 0,
+  "shCpg": "40,10,-6,16,0.39",
+  "groundRelObs": 1,
+  "lookahead": 1
+}

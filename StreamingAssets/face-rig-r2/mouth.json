@@ -1,0 +1,73 @@
+{
+ "units": "4x px of the sprite; placement in v19 mm relative to lip_front",
+ "upper": {
+  "rect": [
+   0,
+   0,
+   81,
+   53
+  ],
+  "front_src": [
+   77.526,
+   49.96
+  ],
+  "front_mm": [
+   -0.6,
+   3.0
+  ],
+  "bone": "skull"
+ },
+ "lower": {
+  "rect": [
+   81,
+   0,
+   78,
+   50
+  ],
+  "front_src": [
+   74.526,
+   3.04
+  ],
+  "src_deg": 0.0,
+  "front_mm": [
+   -4.0,
+   -1.9
+  ],
+  "bone": "jaw"
+ },
+ "tongue": {
+  "rgb": [
+   0.4000000059604645,
+   0.17000000178813934,
+   0.17000000178813934
+  ],
+  "band": "lower 22-42% of the local gap, ends 5-10 mm behind lip_front (behind the lower teeth)"
+ },
+ "cavity": {
+  "rim": [
+   0.41999998688697815,
+   0.17000000178813934,
+   0.17000000178813934
+  ],
+  "deep": [
+   0.10999999940395355,
+   0.03500000014901161,
+   0.03500000014901161
+  ],
+  "rim_px": 6
+ },
+ "gum": [
+  0.6000000238418579,
+  0.33000001311302185,
+  0.33000001311302185
+ ],
+ "teeth_gap_fade": {
+  "gap_px": [
+   2.0,
+   7.0
+  ],
+  "shade_at_min": 0.45,
+  "rule": "gap = distance to upper lip edge + distance to lower lip edge (4x px); teeth alpha *= s, rgb *= shade + (1 - shade) * s, s = smoothstep(gap_px)"
+ },
+ "teeth_painter": "o32_teeth.py (crowns [(4.0, 9.6, 'i'), (3.7, 8.2, 'i'), (4.3, 9.0, 'c'), (4.6, 7.2, 'p'), (4.8, 6.8, 'p'), (6.6, 6.2, 'm'), (6.4, 5.6, 'm')] / [(3.0, 7.6, 'i'), (3.2, 7.6, 'i'), (4.0, 8.6, 'c'), (4.6, 6.6, 'p'), (4.8, 6.2, 'p'), (6.8, 5.6, 'm'), (6.6, 5.2, 'm')])"
+}

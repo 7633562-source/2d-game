@@ -1,0 +1,790 @@
+{
+ "order": "ord-036 r2",
+ "status": "first look (1x only); 4x masters after approval",
+ "ppm_1x": 542.775,
+ "units": "px from the sprite top-left in the sprite's own pixels; y down. pivot_norm_unity is the same pivot in Unity terms. Floor and fx pieces are 1x (pixels per unit 542.775); backdrop pieces are half density (scale 0.5, pixels per unit 271.3875) and are drawn at the same world size",
+ "tile": {
+  "period_px": 271,
+  "period_m": 0.499286,
+  "border_band_px": 44,
+  "rule": "place floor columns on an exact 271 px grid; any variant next to any other (shared band)"
+ },
+ "ledge": {
+  "walk_line": "y = 0 in world; the lip pivot sits on it",
+  "lip_piece_h_px": 97,
+  "walk_row_in_lip_px": 12,
+  "arris_below_walk_px": 8,
+  "arris_below_walk_m": 0.0147,
+  "face_bottom_below_walk_px": 73,
+  "face_bottom_below_walk_m": 0.1345,
+  "lip_shadow_skirt_rows": [
+   85,
+   97
+  ],
+  "fill_top_below_walk_px": 71,
+  "fill_top_below_walk_m": 0.1308,
+  "fill_rows_recommended": 1,
+  "underside_top_below_walk_px": "FILL_TOP + 271 * n_fill (= 342 for n_fill 1)",
+  "underside_depth_at_borders_px": 160,
+  "underside_depth_range_px": [
+   136,
+   326
+  ],
+  "underside_depth_range_m": [
+   0.25,
+   0.6
+  ],
+  "underside_h_px": 400,
+  "underside_widths": "floor_under_0..2 are 1 tile wide, floor_under_3..5 are 2 tiles wide; their pivots sit on the 271 px grid",
+  "underside_darkening": "baked: x(1 - 0.62 * smoothstep(100, 360, row)) below the fill row, so the rock melts into the void",
+  "end_pad_px": 136,
+  "ends": "each end is a whole column (lip + 1 fill row + underside) that takes the place of the outermost grid column; place its pivot at that column's grid x on the walk line. floor_end_left pivot (136, 12) = the left edge of its grid column, fragments draw in the 136 px pad further left; floor_end_right pivot (0, 12) = the left edge of its grid column. walk_end_px = where the walk surface stops, from the inner (grid) edge; depth_below_walk_px = the deepest point of the end column (it covers the deepest underside)"
+ },
+ "placement": {
+  "fill_weights": {
+   "0": 3,
+   "1": 3,
+   "2": 0,
+   "3": 2,
+   "4": 1,
+   "5": 1
+  },
+  "fill_2_sigil": "hand-placed accent, at most once per floor (weight 0)",
+  "lip_for_fill": {
+   "1": 1,
+   "4": 2
+  },
+  "lip_plain": [
+   0,
+   3,
+   4
+  ],
+  "underside_weights": {
+   "0": 1,
+   "1": 1,
+   "2": 0.7,
+   "3": 1,
+   "4": 1,
+   "5": 1
+  },
+  "rule": "fills: weighted, never the same twice in a row. Lips follow the fill: a fill with a block joint (1, 4) gets the lip whose joint continues it (1, 2); other fills get a plain lip (0, 3, 4), never the same twice in a row. Undersides: their own run of 1- and 2-tile pieces along the grid, never the same twice in a row"
+ },
+ "draw_order_back_to_front": [
+  "back_* (backdrop layer)",
+  "floor_under_*",
+  "floor_fill_*",
+  "floor_lip_*",
+  "floor_end_*",
+  "fx_mote_* particles"
+ ],
+ "light_response": {
+  "emissive": "nothing; every piece is a plain lit sprite",
+  "floor_lip_under_ends": "lit by the crystal key light (multiply); albedo ~0.24 sRGB so it is near-black beyond the 3.9 m outer radius",
+  "inlay": "higher albedo (~0.5 sRGB, ~4x the basalt); it only reflects more of the blue key light and reads as a faint line, not neon",
+  "inlay_masks": "optional masks_1x/*_inlay.png (8-bit coverage) can feed a sprite secondary texture (_MaskTex) for a rim or extra reflect term; not needed for the base look",
+  "backdrop": "same lit shader on a dimmer light target (0.8 of the floor light); no own light",
+  "backdrop_rim": "faint cool rim on the edges that face the crystal, from normals_half/*_n.png (tangent space, +y up). Look model: lit = albedo x light x 0.8 x (1 + 3.5 x max(0, n_xy . direction to the crystal core)). In URP 2D this is the key Light2D's normal-map path or a small extra term in a lit sprite shader; the code lane picks one and matches the look",
+  "particles": "dust motes use a lit material, so they show only inside the dome"
+ },
+ "particles": {
+  "use": "optional ambience; look values only, not tuned in Unity",
+  "sprites": [
+   "pieces_1x/fx_mote_soft.png",
+   "pieces_1x/fx_mote_fleck.png"
+  ],
+  "sprite_mix": [
+   0.75,
+   0.25
+  ],
+  "material": "lit sprite material (multiplied by the crystal key light), so motes vanish outside the 3.9 m dome; alpha blend",
+  "emitter": {
+   "shape": "box",
+   "centre_m": [
+    0.0,
+    0.55
+   ],
+   "size_m": [
+    7.0,
+    1.1
+   ],
+   "note": "centre relative to the crystal foot on the walk line; spawn height biased to the floor (y = 1.1 * u^2)"
+  },
+  "max_particles": 60,
+  "rate_per_s": 6,
+  "lifetime_s": [
+   7,
+   12
+  ],
+  "fade_in_s": 1.5,
+  "fade_out_s": 2.0,
+  "size_m": [
+   0.005,
+   0.014
+  ],
+  "speed_m_s": [
+   0.02,
+   0.05
+  ],
+  "direction": "mostly sideways, +-30 deg from horizontal, either way; slight upward bias 0.004 m/s",
+  "noise": {
+   "strength_m_s": 0.01,
+   "frequency_hz": 0.3
+  },
+  "alpha": [
+   0.15,
+   0.4
+  ],
+  "albedo_rgb": [
+   0.86,
+   0.88,
+   0.92
+  ],
+  "sorting": "in front of the floor lip, behind characters"
+ },
+ "pieces": {
+  "floor_fill_0": {
+   "file": "pieces_1x/floor_fill_0.png",
+   "size_1x": [
+    271,
+    271
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    271
+   ],
+   "note": "substructure face, 0.5 m fill tile; any order with any fill tile (shared 44 px band); pivot = top-left; first row sits 71 px below the walk line",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_fill_1": {
+   "file": "pieces_1x/floor_fill_1.png",
+   "size_1x": [
+    271,
+    271
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    271
+   ],
+   "joint_x_top_px": 101.8,
+   "note": "substructure face, 0.5 m fill tile; any order with any fill tile (shared 44 px band); pivot = top-left; first row sits 71 px below the walk line; block joint",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_fill_2": {
+   "file": "pieces_1x/floor_fill_2.png",
+   "size_1x": [
+    271,
+    271
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    271
+   ],
+   "note": "substructure face, 0.5 m fill tile; any order with any fill tile (shared 44 px band); pivot = top-left; first row sits 71 px below the walk line; inlaid sigil",
+   "inlay_mask": "masks_1x/floor_fill_2_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_fill_3": {
+   "file": "pieces_1x/floor_fill_3.png",
+   "size_1x": [
+    271,
+    271
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    271
+   ],
+   "note": "substructure face, 0.5 m fill tile; any order with any fill tile (shared 44 px band); pivot = top-left; first row sits 71 px below the walk line",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_fill_4": {
+   "file": "pieces_1x/floor_fill_4.png",
+   "size_1x": [
+    271,
+    271
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    271
+   ],
+   "joint_x_top_px": 177.1,
+   "note": "substructure face, 0.5 m fill tile; any order with any fill tile (shared 44 px band); pivot = top-left; first row sits 71 px below the walk line; inlaid rune; block joint",
+   "inlay_mask": "masks_1x/floor_fill_4_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_fill_5": {
+   "file": "pieces_1x/floor_fill_5.png",
+   "size_1x": [
+    271,
+    271
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    271
+   ],
+   "note": "substructure face, 0.5 m fill tile; any order with any fill tile (shared 44 px band); pivot = top-left; first row sits 71 px below the walk line; inlaid meander",
+   "inlay_mask": "masks_1x/floor_fill_5_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_lip_0": {
+   "file": "pieces_1x/floor_lip_0.png",
+   "size_1x": [
+    271,
+    97
+   ],
+   "pivot_1x": [
+    0.0,
+    12.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "note": "slab edge: top sliver (rows 4-20), front face 0.12 m (rows 20-85), shadow skirt (rows 85-97, black alpha); pivot = left end on the walk line; any order (shared 44 px band at left/right); a variant with pairs_with_fill sits over that fill tile, so its joint continues the block joint",
+   "inlay_mask": "masks_1x/floor_lip_0_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    0.87629
+   ]
+  },
+  "floor_lip_1": {
+   "file": "pieces_1x/floor_lip_1.png",
+   "size_1x": [
+    271,
+    97
+   ],
+   "pivot_1x": [
+    0.0,
+    12.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "pairs_with_fill": 1,
+   "joint_x_px": 101.8,
+   "note": "slab edge: top sliver (rows 4-20), front face 0.12 m (rows 20-85), shadow skirt (rows 85-97, black alpha); pivot = left end on the walk line; any order (shared 44 px band at left/right); a variant with pairs_with_fill sits over that fill tile, so its joint continues the block joint",
+   "inlay_mask": "masks_1x/floor_lip_1_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    0.87629
+   ]
+  },
+  "floor_lip_2": {
+   "file": "pieces_1x/floor_lip_2.png",
+   "size_1x": [
+    271,
+    97
+   ],
+   "pivot_1x": [
+    0.0,
+    12.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "pairs_with_fill": 4,
+   "joint_x_px": 177.1,
+   "note": "slab edge: top sliver (rows 4-20), front face 0.12 m (rows 20-85), shadow skirt (rows 85-97, black alpha); pivot = left end on the walk line; any order (shared 44 px band at left/right); a variant with pairs_with_fill sits over that fill tile, so its joint continues the block joint",
+   "inlay_mask": "masks_1x/floor_lip_2_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    0.87629
+   ]
+  },
+  "floor_lip_3": {
+   "file": "pieces_1x/floor_lip_3.png",
+   "size_1x": [
+    271,
+    97
+   ],
+   "pivot_1x": [
+    0.0,
+    12.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "note": "slab edge: top sliver (rows 4-20), front face 0.12 m (rows 20-85), shadow skirt (rows 85-97, black alpha); pivot = left end on the walk line; any order (shared 44 px band at left/right); a variant with pairs_with_fill sits over that fill tile, so its joint continues the block joint",
+   "inlay_mask": "masks_1x/floor_lip_3_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    0.87629
+   ]
+  },
+  "floor_under_0": {
+   "file": "pieces_1x/floor_under_0.png",
+   "size_1x": [
+    271,
+    400
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "width_tiles": 1,
+   "depth_px": [
+    130,
+    169
+   ],
+   "note": "underside: substructure breaking off into the void, 1 tile(s) wide, edge 130-169 px deep (160 px at the borders); pivot = top-left, placed right under the last fill row; any order",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_under_1": {
+   "file": "pieces_1x/floor_under_1.png",
+   "size_1x": [
+    271,
+    400
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "width_tiles": 1,
+   "depth_px": [
+    154,
+    241
+   ],
+   "note": "underside: substructure breaking off into the void, 1 tile(s) wide, edge 154-241 px deep (160 px at the borders); pivot = top-left, placed right under the last fill row; any order",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_end_left": {
+   "file": "pieces_1x/floor_end_left.png",
+   "size_1x": [
+    407,
+    754
+   ],
+   "pivot_1x": [
+    136.0,
+    12.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "walk_end_px": 184.4,
+   "depth_below_walk_px": 689,
+   "note": "left end column: lip + 1 fill row + underside, crumbling into the void on the outer side, loose fragments in a 136 px pad; pivot = the column's inner-grid top-left on the walk line; the inner side keeps the shared band; walk surface ends 184 px from the inner edge",
+   "pivot_norm_unity": [
+    0.33415,
+    0.98408
+   ]
+  },
+  "floor_end_right": {
+   "file": "pieces_1x/floor_end_right.png",
+   "size_1x": [
+    407,
+    754
+   ],
+   "pivot_1x": [
+    0.0,
+    12.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "walk_end_px": 216.2,
+   "depth_below_walk_px": 673,
+   "note": "right end column: lip + 1 fill row + underside, crumbling into the void on the outer side, loose fragments in a 136 px pad; pivot = the column's inner-grid top-left on the walk line; the inner side keeps the shared band; walk surface ends 216 px from the inner edge",
+   "pivot_norm_unity": [
+    0.0,
+    0.98408
+   ]
+  },
+  "floor_under_2": {
+   "file": "pieces_1x/floor_under_2.png",
+   "size_1x": [
+    271,
+    400
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "width_tiles": 1,
+   "depth_px": [
+    160,
+    313
+   ],
+   "note": "underside: substructure breaking off into the void, 1 tile(s) wide, edge 160-313 px deep (160 px at the borders); pivot = top-left, placed right under the last fill row; any order",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "back_pillar_a": {
+   "file": "pieces_1x/back_pillar_a.png",
+   "size_1x": [
+    158,
+    402
+   ],
+   "pivot_1x": [
+    78.7,
+    393.51
+   ],
+   "role": "hub-backdrop",
+   "note": "broken square pillar stub, 1.4 m; pivot = foot; half density (271.3875 px per m)",
+   "scale": 0.5,
+   "ppu": 271.3875,
+   "normal_map": "normals_half/back_pillar_a_n.png",
+   "inlay_mask": "masks_1x/back_pillar_a_inlay.png",
+   "pivot_norm_unity": [
+    0.4981,
+    0.02112
+   ]
+  },
+  "back_pillar_b": {
+   "file": "pieces_1x/back_pillar_b.png",
+   "size_1x": [
+    184,
+    234
+   ],
+   "pivot_1x": [
+    92.27,
+    225.25
+   ],
+   "role": "hub-backdrop",
+   "note": "fluted drum stub, 0.8 m; pivot = foot; half density (271.3875 px per m)",
+   "scale": 0.5,
+   "ppu": 271.3875,
+   "normal_map": "normals_half/back_pillar_b_n.png",
+   "pivot_norm_unity": [
+    0.50147,
+    0.03739
+   ]
+  },
+  "back_frag_a": {
+   "file": "pieces_1x/back_frag_a.png",
+   "size_1x": [
+    184,
+    114
+   ],
+   "pivot_1x": [
+    92.27,
+    56.99
+   ],
+   "role": "hub-backdrop",
+   "note": "floating slab remnant 0.6 m; pivot = centre; half density (271.3875 px per m)",
+   "scale": 0.5,
+   "ppu": 271.3875,
+   "normal_map": "normals_half/back_frag_a_n.png",
+   "inlay_mask": "masks_1x/back_frag_a_inlay.png",
+   "pivot_norm_unity": [
+    0.50147,
+    0.50009
+   ]
+  },
+  "back_frag_b": {
+   "file": "pieces_1x/back_frag_b.png",
+   "size_1x": [
+    108,
+    92
+   ],
+   "pivot_1x": [
+    54.28,
+    46.14
+   ],
+   "role": "hub-backdrop",
+   "note": "floating chunk 0.3 m; pivot = centre; half density (271.3875 px per m)",
+   "scale": 0.5,
+   "ppu": 271.3875,
+   "normal_map": "normals_half/back_frag_b_n.png",
+   "pivot_norm_unity": [
+    0.50259,
+    0.49848
+   ]
+  },
+  "back_arch": {
+   "file": "pieces_1x/back_arch.png",
+   "size_1x": [
+    559,
+    201
+   ],
+   "pivot_1x": [
+    246.96,
+    192.69
+   ],
+   "role": "hub-backdrop",
+   "note": "fallen arch segment 2.0 m, lies on the floor; pivot = ground point under the ring centre; half density (271.3875 px per m)",
+   "scale": 0.5,
+   "ppu": 271.3875,
+   "normal_map": "normals_half/back_arch_n.png",
+   "inlay_mask": "masks_1x/back_arch_inlay.png",
+   "pivot_norm_unity": [
+    0.44179,
+    0.04134
+   ]
+  },
+  "floor_under_3": {
+   "file": "pieces_1x/floor_under_3.png",
+   "size_1x": [
+    542,
+    400
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    542,
+    0
+   ],
+   "width_tiles": 2,
+   "depth_px": [
+    151,
+    331
+   ],
+   "note": "underside: substructure breaking off into the void, 2 tile(s) wide, edge 151-331 px deep (160 px at the borders); pivot = top-left, placed right under the last fill row; any order",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_under_4": {
+   "file": "pieces_1x/floor_under_4.png",
+   "size_1x": [
+    542,
+    400
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    542,
+    0
+   ],
+   "width_tiles": 2,
+   "depth_px": [
+    149,
+    293
+   ],
+   "note": "underside: substructure breaking off into the void, 2 tile(s) wide, edge 149-293 px deep (160 px at the borders); pivot = top-left, placed right under the last fill row; any order",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "floor_under_5": {
+   "file": "pieces_1x/floor_under_5.png",
+   "size_1x": [
+    542,
+    400
+   ],
+   "pivot_1x": [
+    0.0,
+    0.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    542,
+    0
+   ],
+   "width_tiles": 2,
+   "depth_px": [
+    133,
+    204
+   ],
+   "note": "underside: substructure breaking off into the void, 2 tile(s) wide, edge 133-204 px deep (160 px at the borders); pivot = top-left, placed right under the last fill row; any order",
+   "pivot_norm_unity": [
+    0.0,
+    1.0
+   ]
+  },
+  "fx_mote_soft": {
+   "file": "pieces_1x/fx_mote_soft.png",
+   "size_1x": [
+    9,
+    9
+   ],
+   "pivot_1x": [
+    4.5,
+    4.5
+   ],
+   "role": "hub-fx",
+   "note": "dust mote particle sprite (white albedo, soft alpha); pivot = centre; scale per set.json particles.size_m",
+   "pivot_norm_unity": [
+    0.5,
+    0.5
+   ]
+  },
+  "fx_mote_fleck": {
+   "file": "pieces_1x/fx_mote_fleck.png",
+   "size_1x": [
+    7,
+    7
+   ],
+   "pivot_1x": [
+    3.5,
+    3.5
+   ],
+   "role": "hub-fx",
+   "note": "dust mote particle sprite (white albedo, soft alpha); pivot = centre; scale per set.json particles.size_m",
+   "pivot_norm_unity": [
+    0.5,
+    0.5
+   ]
+  },
+  "floor_lip_4": {
+   "file": "pieces_1x/floor_lip_4.png",
+   "size_1x": [
+    271,
+    97
+   ],
+   "pivot_1x": [
+    0.0,
+    12.0
+   ],
+   "role": "hub-floor",
+   "tile_px": [
+    271,
+    0
+   ],
+   "note": "slab edge: top sliver (rows 4-20), front face 0.12 m (rows 20-85), shadow skirt (rows 85-97, black alpha); pivot = left end on the walk line; any order (shared 44 px band at left/right); a variant with pairs_with_fill sits over that fill tile, so its joint continues the block joint",
+   "inlay_mask": "masks_1x/floor_lip_4_inlay.png",
+   "pivot_norm_unity": [
+    0.0,
+    0.87629
+   ]
+  }
+ },
+ "atlas_cost": {
+  "floor": {
+   "px_padded": 2210753,
+   "shelf_height_at_1024": 3126,
+   "shelf_height_at_2048": 1538,
+   "mb_bc7": 2.11,
+   "mb_astc6x6": 0.94,
+   "mb_rgba32": 8.43,
+   "mb_bc7_mips": 2.81,
+   "mb_astc6x6_mips": 1.25,
+   "mb_rgba32_mips": 11.24
+  },
+  "backdrop": {
+   "px_padded": 258867,
+   "shelf_height_at_1024": 524,
+   "shelf_height_at_2048": 406,
+   "mb_bc7": 0.25,
+   "mb_astc6x6": 0.11,
+   "mb_rgba32": 0.99,
+   "mb_bc7_mips": 0.33,
+   "mb_astc6x6_mips": 0.15,
+   "mb_rgba32_mips": 1.32
+  },
+  "fx": {
+   "px_padded": 290,
+   "shelf_height_at_1024": 13,
+   "shelf_height_at_2048": 13,
+   "mb_bc7": 0.0,
+   "mb_astc6x6": 0.0,
+   "mb_rgba32": 0.0,
+   "mb_bc7_mips": 0.0,
+   "mb_astc6x6_mips": 0.0,
+   "mb_rgba32_mips": 0.0
+  },
+  "all": {
+   "px_padded": 2469910,
+   "shelf_height_at_1024": 3331,
+   "shelf_height_at_2048": 1743,
+   "mb_bc7": 2.36,
+   "mb_astc6x6": 1.05,
+   "mb_rgba32": 9.42,
+   "mb_bc7_mips": 3.14,
+   "mb_astc6x6_mips": 1.4,
+   "mb_rgba32_mips": 12.56
+  },
+  "optional_inlay_masks": {
+   "count": 11,
+   "px_padded": 569121,
+   "mb_r8": 0.54,
+   "mb_bc4": 0.27
+  },
+  "backdrop_normal_maps": {
+   "count": 5,
+   "px_padded": 258867,
+   "mb_bc5": 0.25,
+   "mb_astc6x6": 0.11,
+   "mb_rgba32": 0.99,
+   "note": "needed for the crystal-facing rim; same size as the half-density pieces"
+  }
+ }
+}

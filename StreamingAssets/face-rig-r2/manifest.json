@@ -1,0 +1,104 @@
+{
+ "face_rig.bin": {
+  "bytes": 1790677,
+  "md5": "5f4d3b6c3cd17930e0d02c1c636d2cee"
+ },
+ "face_rig.bin.meta": {
+  "bytes": 155,
+  "md5": "275ad4405ae9a94d5ed4d566215a4d9f"
+ },
+ "head.png": {
+  "bytes": 363048,
+  "md5": "c3301622b80f2f3ab4a6efb326339090"
+ },
+ "head.png.meta": {
+  "bytes": 155,
+  "md5": "cd42365cf761bc43754292e81edfdf13"
+ },
+ "manifest.json": {
+  "bytes": 1551,
+  "md5": "f03d3d5e5781600588f4585d831cb25a"
+ },
+ "manifest.json.meta": {
+  "bytes": 155,
+  "md5": "bd772bcf11f5e8c2d20ecd5b043c9350"
+ },
+ "mouth.json": {
+  "bytes": 1489,
+  "md5": "bf9605ba31e06cfc5e2e695942190ada"
+ },
+ "mouth.json.meta": {
+  "bytes": 155,
+  "md5": "a9f1ab6e5004167370be68bed63916d2"
+ },
+ "mouth_teeth.png": {
+  "bytes": 8141,
+  "md5": "b828d75680f07e4ff254dc3a58a838e9"
+ },
+ "mouth_teeth.png.meta": {
+  "bytes": 155,
+  "md5": "e9f921d95644004f3f6e7fa0e22d69b6"
+ },
+ "presets.json": {
+  "bytes": 1731,
+  "md5": "c785650eb654d00be61276b8e32c2463"
+ },
+ "presets.json.meta": {
+  "bytes": 155,
+  "md5": "6b5d169fb1303ea3c092c84ad3de85ea"
+ },
+ "tone_a.raw": {
+  "bytes": 1147584,
+  "md5": "2c588bda02874e19232b63b30f4ffd15"
+ },
+ "tone_a.raw.meta": {
+  "bytes": 155,
+  "md5": "ef3136f4e4ccabe02e7db51ffebb037f"
+ },
+ "tone_b.raw": {
+  "bytes": 1147584,
+  "md5": "cf4a2b371caa6c7b2e6da2660c392b5b"
+ },
+ "tone_b.raw.meta": {
+  "bytes": 155,
+  "md5": "35fa37572fe16d7d7cdaff3d8a92f62d"
+ },
+ "tone_c.raw": {
+  "bytes": 1147584,
+  "md5": "f3e5138dbfad343f00070952cb2f7cef"
+ },
+ "tone_c.raw.meta": {
+  "bytes": 155,
+  "md5": "b5f0069f682dfedf1d6dee1e70161301"
+ },
+ "src/rig_v19.npz": "01414648dc7b386d6c32656d04982385",
+ "src/tone_v19.npz": "5d85a7410f957277a7a6627457fad2f9",
+ "src/mouth_teeth.png": "b828d75680f07e4ff254dc3a58a838e9",
+ "src/mouth.json": "bf9605ba31e06cfc5e2e695942190ada",
+ "src/landmarks_v19.json": "e04ecee73032b97521992c9ffdcd330d",
+ "src/controls.json": "7e251aefb2fa27ff30daf4b5f7251d82",
+ "src/head_4x.png": "c3301622b80f2f3ab4a6efb326339090",
+ "dataset": "r2",
+ "drivers": [
+  {
+   "target": "lower_lip_down",
+   "source": "jaw_open",
+   "gain": 0.7,
+   "smoothstep": [
+    0.25,
+    0.65
+   ]
+  }
+ ],
+ "drivers_rule": "target += gain * smoothstep(a, b, source), clamped to the target range; applied before the blend shapes",
+ "tone_taps": [
+  "forehead",
+  "glabella",
+  "sad_brow",
+  "crows",
+  "laugh",
+  "scream",
+  "smile",
+  "sad_mouth"
+ ]
+}

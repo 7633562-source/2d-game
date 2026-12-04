@@ -1,0 +1,106 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "long_straight",
+  "name": "long_straight",
+  "nameRu": "длинные прямые",
+  "tags": [
+    "long"
+  ],
+  "comment": "32 cm straight, 30x12 guides (31 rows x 12 = 372 of the 512 texels)",
+  "color": {
+    "root": [
+      0.55,
+      0.43,
+      0.25
+    ],
+    "tip": [
+      0.74,
+      0.62,
+      0.4
+    ]
+  },
+  "mass": {
+    "alpha": 1.0,
+    "volume": 0.009
+  },
+  "hairline": 0.62,
+  "layers": [
+    {
+      "id": "main",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          55,
+          215
+        ],
+        "rho": [
+          0.55,
+          1.0
+        ]
+      },
+      "strands": 1100,
+      "guides": 30,
+      "points": 12,
+      "length": {
+        "m": 0.32,
+        "jitter": 0.06
+      },
+      "dir": {
+        "flow": 0.75,
+        "lift": 0.18,
+        "jitter": 0.06
+      },
+      "shape": {
+        "bend": 0.85
+      },
+      "clump": {
+        "strength": 0.35
+      },
+      "width": [
+        0.0028,
+        0.0009
+      ],
+      "alpha": 0.88,
+      "tone": 1.0
+    },
+    {
+      "id": "far",
+      "draw": "far",
+      "zone": {
+        "theta": [
+          110,
+          215
+        ],
+        "rho": [
+          0.6,
+          1.0
+        ]
+      },
+      "strands": 220,
+      "guides": 0,
+      "points": 12,
+      "length": {
+        "m": 0.3,
+        "jitter": 0.06
+      },
+      "dir": {
+        "flow": 0.75,
+        "lift": 0.18,
+        "jitter": 0.06
+      },
+      "shape": {
+        "bend": 0.85
+      },
+      "clump": {
+        "strength": 0.35
+      },
+      "width": [
+        0.0028,
+        0.0009
+      ],
+      "alpha": 0.85,
+      "tone": 0.7
+    }
+  ]
+}

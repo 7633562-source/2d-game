@@ -1,0 +1,177 @@
+[
+ {
+  "name": "hero_select_01",
+  "file": "voice/hero_select_01.ogg",
+  "seconds": 1.365,
+  "kind": "select",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_select_02",
+  "file": "voice/hero_select_02.ogg",
+  "seconds": 1.385,
+  "kind": "select",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_select_03",
+  "file": "voice/hero_select_03.ogg",
+  "seconds": 1.395,
+  "kind": "select",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_select_04",
+  "file": "voice/hero_select_04.ogg",
+  "seconds": 1.695,
+  "kind": "select",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_select_05",
+  "file": "voice/hero_select_05.ogg",
+  "seconds": 1.525,
+  "kind": "select",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_select_06",
+  "file": "voice/hero_select_06.ogg",
+  "seconds": 1.345,
+  "kind": "select",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_select_07",
+  "file": "voice/hero_select_07.ogg",
+  "seconds": 1.215,
+  "kind": "select",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_effort_01",
+  "file": "voice/hero_effort_01.ogg",
+  "seconds": 0.45,
+  "kind": "effort",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_effort_02",
+  "file": "voice/hero_effort_02.ogg",
+  "seconds": 0.53,
+  "kind": "effort",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_effort_03",
+  "file": "voice/hero_effort_03.ogg",
+  "seconds": 0.26,
+  "kind": "effort",
+  "gain_db": 0.0
+ },
+ {
+  "name": "hero_effort_04",
+  "file": "voice/hero_effort_04.ogg",
+  "seconds": 0.295,
+  "kind": "effort",
+  "gain_db": 0.0
+ },
+ {
+  "name": "zombie_moan_01",
+  "file": "voice/zombie_moan_01.ogg",
+  "seconds": 1.62,
+  "kind": "moan",
+  "gain_db": 0.0
+ },
+ {
+  "name": "zombie_moan_02",
+  "file": "voice/zombie_moan_02.ogg",
+  "seconds": 1.26,
+  "kind": "moan",
+  "gain_db": 0.0
+ },
+ {
+  "name": "zombie_moan_03",
+  "file": "voice/zombie_moan_03.ogg",
+  "seconds": 1.415,
+  "kind": "moan",
+  "gain_db": 0.0
+ },
+ {
+  "name": "zombie_moan_04",
+  "file": "voice/zombie_moan_04.ogg",
+  "seconds": 1.645,
+  "kind": "moan",
+  "gain_db": -4.0
+ },
+ {
+  "name": "zombie_moan_05",
+  "file": "voice/zombie_moan_05.ogg",
+  "seconds": 1.285,
+  "kind": "moan",
+  "gain_db": 0.0
+ },
+ {
+  "name": "zombie_moan_06",
+  "file": "voice/zombie_moan_06.ogg",
+  "seconds": 3.5,
+  "kind": "moan",
+  "gain_db": -3.0
+ },
+ {
+  "name": "zombie_attack_01",
+  "file": "voice/zombie_attack_01.ogg",
+  "seconds": 0.7,
+  "kind": "moan",
+  "gain_db": 0.0
+ },
+ {
+  "name": "zombie_attack_02",
+  "file": "voice/zombie_attack_02.ogg",
+  "seconds": 0.795,
+  "kind": "moan",
+  "gain_db": 0.0
+ },
+ {
+  "name": "dog_01",
+  "file": "voice/dog_01.ogg",
+  "seconds": 0.285,
+  "kind": "dog",
+  "gain_db": 0.0
+ },
+ {
+  "name": "dog_02",
+  "file": "voice/dog_02.ogg",
+  "seconds": 0.29,
+  "kind": "dog",
+  "gain_db": 0.0
+ },
+ {
+  "name": "dog_03",
+  "file": "voice/dog_03.ogg",
+  "seconds": 0.65,
+  "kind": "dog",
+  "gain_db": 0.0
+ },
+ {
+  "name": "bird_01",
+  "file": "voice/bird_01.ogg",
+  "seconds": 0.885,
+  "kind": "bird",
+  "gain_db": 0.0
+ },
+ {
+  "name": "bird_02",
+  "file": "voice/bird_02.ogg",
+  "seconds": 0.535,
+  "kind": "bird",
+  "gain_db": 0.0
+ },
+ {
+  "name": "bird_03",
+  "file": "voice/bird_03.ogg",
+  "seconds": 0.49,
+  "kind": "bird",
+  "gain_db": 0.0
+ }
+]

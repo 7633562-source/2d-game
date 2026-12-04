@@ -1,0 +1,149 @@
+{
+ "slot": "sky_day",
+ "title": "sky_day - clear noon over the cemetery: pale blue to haze, warm sun glare, thin ground fog, lanterns out",
+ "moon": {
+  "color": "#FFE2B0",
+  "intensity": 0.0,
+  "radius": 13.0,
+  "height": 5.5,
+  "innerRadius": 2.0,
+  "falloff": 0.7
+ },
+ "global": {
+  "color": "#FFF6E8",
+  "intensity": 1.55
+ },
+ "sky": {
+  "top": "#8FC0F2",
+  "mid": "#C6DCF2",
+  "bottom": "#F2F7FC",
+  "piece": "sky_grad_M1",
+  "glow": "#FFF8E4",
+  "glowAlpha": 0.7,
+  "stars": "#F0F4FF",
+  "starsAlpha": 0.0,
+  "cloudTint": "#EFF5FC",
+  "moonDisc": "#FFF6DC",
+  "moonY": 4.2
+ },
+ "fog": {
+  "color": "#DCE4EC",
+  "ground": 0.18,
+  "bank": 0.1,
+  "layers": [
+   {
+    "layer": "ground_wisps",
+    "drift": 0.06,
+    "alpha": 0.1,
+    "noise": 0.4,
+    "dir": -1,
+    "parallax": 1.0,
+    "y": [
+     0.0,
+     0.25
+    ],
+    "pieces": "fog_ground_0..7"
+   },
+   {
+    "layer": "bank_near",
+    "drift": 0.12,
+    "alpha": 0.55,
+    "noise": 1.2,
+    "dir": -1,
+    "parallax": 0.5,
+    "y": 0.0,
+    "pieces": "fog_bank_0",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "bank_far",
+    "drift": 0.05,
+    "alpha": 0.65,
+    "noise": 1.5,
+    "dir": -1,
+    "parallax": 0.2,
+    "y": 0.0,
+    "pieces": "fog_bank_1",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "bank_low",
+    "drift": 0.09,
+    "alpha": 0.36,
+    "noise": 0.8,
+    "dir": -1,
+    "parallax": 0.8,
+    "y": -0.1,
+    "pieces": "fog_bank_2",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "far_haze",
+    "drift": 0.0,
+    "alpha": 0.55,
+    "noise": 0.0,
+    "dir": -1,
+    "parallax": 0.12,
+    "y": -0.4,
+    "pieces": "fog_haze"
+   }
+  ],
+  "layerTint": {
+   "far": "#C4CEDC",
+   "mid": "#A8B4C6",
+   "near": "#B6C2D2"
+  },
+  "layerFog": {
+   "far": 0.3,
+   "mid": 0.18,
+   "near": 0.1
+  },
+  "backRow": {
+   "tintMul": [
+    0.4,
+    0.44,
+    0.58
+   ],
+   "fogMul": 0.22,
+   "note": "back-row structures (parallax 0.6)"
+  }
+ },
+ "lanterns": {
+  "lantern_post": {
+   "color": "#FFB070",
+   "intensity": 0.0,
+   "radius": 3.2
+  },
+  "lantern_hanging": {
+   "color": "#FFA45C",
+   "intensity": 0.0,
+   "radius": 2.6
+  },
+  "lampada": {
+   "color": "#FF5A36",
+   "intensity": 0.0,
+   "radius": 1.3
+  },
+  "lantern_broken": {
+   "color": "#FFA45C",
+   "intensity": 0.0,
+   "radius": 0.0
+  },
+  "flickerI": 0.0,
+  "flickerR": 0.0,
+  "flickerHz": [
+   1.7,
+   4.3,
+   9.7
+  ],
+  "flickerWeights": [
+   0.55,
+   0.3,
+   0.15
+  ]
+ },
+ "bloom": 0.15,
+ "vignette": 0.22,
+ "units": "colours sRGB hex; intensity as Light2D intensity; radius / height in m",
+ "note": "sun = the sky_moon disc tinted warm at moonY (moon light 0); glare = sky_moon_halo, always 0.5 alpha, tinted by moon.color"
+}
