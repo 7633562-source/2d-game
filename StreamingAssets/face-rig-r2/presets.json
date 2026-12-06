@@ -1,0 +1,98 @@
+{
+ "emotions": {
+  "neutral": {},
+  "joy": {
+   "lip_corner_up": 1.0,
+   "lip_corner_back": 0.6,
+   "cheek_raise": 0.9,
+   "jaw_open": 0.1,
+   "upper_lip_raise": 0.4,
+   "lid_close": 0.15,
+   "brow_outer": 0.2
+  },
+  "laugh": {
+   "lip_corner_up": 1.0,
+   "lip_corner_back": 0.6,
+   "cheek_raise": 1.0,
+   "jaw_open": 0.55,
+   "upper_lip_raise": 1.0,
+   "lower_lip_down": 0.3,
+   "lid_close": 0.55,
+   "nose_wrinkle": 0.25,
+   "brow_inner": 0.2
+  },
+  "surprise": {
+   "brow_inner": 1.0,
+   "brow_outer": 1.0,
+   "lid_wide": 1.0,
+   "jaw_open": 0.4,
+   "lip_round": 0.3
+  },
+  "anger": {
+   "brow_inner": -1.0,
+   "brow_outer": -0.3,
+   "lid_close": 0.25,
+   "nose_wrinkle": 0.45,
+   "lip_press": 0.8,
+   "lip_corner_up": -0.4
+  },
+  "sadness": {
+   "brow_inner": 1.0,
+   "brow_outer": -0.6,
+   "lid_close": 0.3,
+   "lip_corner_up": -1.0,
+   "chin_raise": 0.8
+  },
+  "scream": {
+   "brow_inner": -0.9,
+   "lid_close": 0.8,
+   "cheek_raise": 1.0,
+   "nose_wrinkle": 1.0,
+   "jaw_open": 1.0,
+   "upper_lip_raise": 1.0,
+   "lower_lip_down": 1.0,
+   "lip_stretch": 0.8,
+   "lip_corner_up": -0.3
+  }
+ },
+ "order": [
+  "neutral",
+  "joy",
+  "laugh",
+  "surprise",
+  "anger",
+  "sadness",
+  "scream"
+ ],
+ "visemes": {
+  "rest": {},
+  "A": {
+   "jaw_open": 0.56,
+   "lower_lip_down": 0.38
+  },
+  "O": {
+   "jaw_open": 0.38,
+   "lip_round": 0.85
+  },
+  "U": {
+   "jaw_open": 0.12,
+   "lip_round": 1.0
+  },
+  "E": {
+   "jaw_open": 0.22,
+   "lip_stretch": 0.6,
+   "upper_lip_raise": 0.2
+  },
+  "MBP": {
+   "lip_press": 1.0
+  }
+ },
+ "mouth": [
+  "jaw_open",
+  "lip_round",
+  "lip_stretch",
+  "lip_press",
+  "upper_lip_raise",
+  "lower_lip_down"
+ ]
+}

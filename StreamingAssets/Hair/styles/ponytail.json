@@ -1,0 +1,107 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "ponytail",
+  "name": "ponytail",
+  "nameRu": "хвост",
+  "tags": [
+    "long",
+    "tied"
+  ],
+  "comment": "2 cm cap pulled back (Static) + 26 cm tail from the back of the crown, 8x10",
+  "color": {
+    "root": [
+      0.2,
+      0.14,
+      0.09
+    ],
+    "tip": [
+      0.32,
+      0.23,
+      0.15
+    ]
+  },
+  "mass": {
+    "alpha": 1.0,
+    "volume": 0.004
+  },
+  "hairline": 0.6,
+  "layers": [
+    {
+      "id": "cap",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          30,
+          215
+        ],
+        "rho": [
+          0.4,
+          1.0
+        ]
+      },
+      "strands": 700,
+      "guides": 0,
+      "points": 3,
+      "length": {
+        "m": 0.02,
+        "jitter": 0.15
+      },
+      "dir": {
+        "flow": 1.0,
+        "lift": 0.05,
+        "jitter": 0.04
+      },
+      "shape": {
+        "bend": 0.0
+      },
+      "clump": {
+        "strength": 0.1
+      },
+      "width": [
+        0.0026,
+        0.001
+      ],
+      "alpha": 0.9,
+      "tone": 1.0
+    },
+    {
+      "id": "tail",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          140,
+          160
+        ],
+        "rho": [
+          0.92,
+          1.0
+        ]
+      },
+      "strands": 360,
+      "guides": 8,
+      "points": 10,
+      "length": {
+        "m": 0.26,
+        "jitter": 0.12
+      },
+      "dir": {
+        "flow": 0.85,
+        "lift": 0.35,
+        "jitter": 0.06
+      },
+      "shape": {
+        "bend": 0.85
+      },
+      "clump": {
+        "strength": 0.7
+      },
+      "width": [
+        0.0032,
+        0.001
+      ],
+      "alpha": 0.9,
+      "tone": 1.0
+    }
+  ]
+}

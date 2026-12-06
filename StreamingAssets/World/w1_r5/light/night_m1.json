@@ -1,0 +1,140 @@
+{
+ "slot": "night_m1",
+ "title": "W1 default - cold blue moonlit night (M1)",
+ "moon": {
+  "color": "#C9D8F2",
+  "intensity": 0.55,
+  "radius": 13.0,
+  "height": 5.5,
+  "innerRadius": 2.0,
+  "falloff": 0.7
+ },
+ "sky": {
+  "top": "#09182F",
+  "bottom": "#7E94B3",
+  "mid": "#283D5C",
+  "piece": "sky_grad_M1"
+ },
+ "fog": {
+  "color": "#A9B6C9",
+  "ground": 0.55,
+  "bank": 0.45,
+  "layers": [
+   {
+    "layer": "ground_wisps",
+    "drift": 0.06,
+    "alpha": 0.55,
+    "noise": 0.4,
+    "dir": -1,
+    "parallax": 1.0,
+    "y": [
+     0.0,
+     0.25
+    ],
+    "pieces": "fog_ground_0..7"
+   },
+   {
+    "layer": "bank_near",
+    "drift": 0.12,
+    "alpha": 0.55,
+    "noise": 1.2,
+    "dir": -1,
+    "parallax": 0.5,
+    "y": 0.0,
+    "pieces": "fog_bank_0",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "bank_far",
+    "drift": 0.05,
+    "alpha": 0.65,
+    "noise": 1.5,
+    "dir": -1,
+    "parallax": 0.2,
+    "y": 0.0,
+    "pieces": "fog_bank_1",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "bank_low",
+    "drift": 0.09,
+    "alpha": 0.36,
+    "noise": 0.8,
+    "dir": -1,
+    "parallax": 0.8,
+    "y": -0.1,
+    "pieces": "fog_bank_2",
+    "tilePeriod": 6.0
+   },
+   {
+    "layer": "far_haze",
+    "drift": 0.0,
+    "alpha": 0.55,
+    "noise": 0.0,
+    "dir": -1,
+    "parallax": 0.12,
+    "y": -0.4,
+    "pieces": "fog_haze"
+   }
+  ],
+  "layerTint": {
+   "far": "#56637A",
+   "mid": "#2E3746",
+   "near": "#3A4352"
+  },
+  "layerFog": {
+   "far": 0.55,
+   "mid": 0.4,
+   "near": 0.25
+  },
+  "backRow": {
+   "tintMul": [
+    0.4,
+    0.44,
+    0.58
+   ],
+   "fogMul": 0.22,
+   "note": "back-row structures (parallax 0.6)"
+  }
+ },
+ "lanterns": {
+  "lantern_post": {
+   "color": "#FFB070",
+   "intensity": 0.85,
+   "radius": 3.2
+  },
+  "lantern_hanging": {
+   "color": "#FFA45C",
+   "intensity": 0.7,
+   "radius": 2.6
+  },
+  "lampada": {
+   "color": "#FF5A36",
+   "intensity": 0.4,
+   "radius": 1.3
+  },
+  "lantern_broken": {
+   "color": "#FFA45C",
+   "intensity": 0.0,
+   "radius": 0.0
+  },
+  "flickerI": 0.13,
+  "flickerR": 0.04,
+  "flickerHz": [
+   1.7,
+   4.3,
+   9.7
+  ],
+  "flickerWeights": [
+   0.55,
+   0.3,
+   0.15
+  ]
+ },
+ "bloom": 0.35,
+ "units": "colours sRGB hex; intensity as Light2D intensity; radius / height in m",
+ "global": {
+  "color": "#9DB0CC",
+  "intensity": 0.42
+ }
+}

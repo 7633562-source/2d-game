@@ -1,0 +1,151 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "crew_up",
+  "name": "crew_up",
+  "nameRu": "ёжик",
+  "tags": [
+    "short",
+    "stand"
+  ],
+  "comment": "top 24 mm lg 0.06: f1 ~45 Hz, Static (stands up rigid); sides 7-8 mm",
+  "color": {
+    "root": [
+      0.15,
+      0.12,
+      0.1
+    ],
+    "tip": [
+      0.24,
+      0.19,
+      0.15
+    ]
+  },
+  "mass": {
+    "alpha": 0.93,
+    "volume": 0.006
+  },
+  "hairline": 0.58,
+  "layers": [
+    {
+      "id": "top",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          35,
+          145
+        ],
+        "rho": [
+          0.35,
+          1.0
+        ]
+      },
+      "strands": 630,
+      "guides": 0,
+      "points": 5,
+      "length": {
+        "m": 0.024,
+        "jitter": 0.18
+      },
+      "dir": {
+        "flow": 0.18,
+        "lift": 0.92,
+        "jitter": 0.16
+      },
+      "shape": {
+        "bend": 0.08
+      },
+      "clump": {
+        "strength": 0.12
+      },
+      "width": [
+        0.0027,
+        0.0011
+      ],
+      "alpha": 0.9,
+      "tone": 1.0,
+      "physics": {
+        "lg": 0.06
+      },
+      "tags": [
+        "stand"
+      ]
+    },
+    {
+      "id": "sides",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          150,
+          215
+        ],
+        "rho": [
+          0.55,
+          1.0
+        ]
+      },
+      "strands": 435,
+      "guides": 0,
+      "points": 3,
+      "length": {
+        "m": 0.0075,
+        "jitter": 0.25
+      },
+      "dir": {
+        "flow": 0.62,
+        "lift": 0.55,
+        "jitter": 0.22
+      },
+      "shape": {
+        "bend": 0.25
+      },
+      "clump": {
+        "strength": 0.18
+      },
+      "width": [
+        0.0022,
+        0.0007
+      ],
+      "alpha": 0.8,
+      "tone": 1.0
+    },
+    {
+      "id": "back",
+      "draw": "far",
+      "zone": {
+        "theta": [
+          150,
+          215
+        ],
+        "rho": [
+          0.6,
+          1.0
+        ]
+      },
+      "strands": 270,
+      "guides": 0,
+      "points": 3,
+      "length": {
+        "m": 0.008,
+        "jitter": 0.25
+      },
+      "dir": {
+        "flow": 0.68,
+        "lift": 0.45,
+        "jitter": 0.2
+      },
+      "shape": {
+        "bend": 0.28
+      },
+      "clump": {
+        "strength": 0.18
+      },
+      "width": [
+        0.0022,
+        0.0007
+      ],
+      "alpha": 0.8,
+      "tone": 0.7
+    }
+  ]
+}

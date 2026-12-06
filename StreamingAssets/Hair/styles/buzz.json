@@ -1,0 +1,69 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "buzz",
+  "name": "buzz",
+  "nameRu": "под машинку",
+  "tags": [
+    "short",
+    "static"
+  ],
+  "comment": "3-4 mm clipper cut: f1 ~1 kHz, drawn rigid (Static)",
+  "color": {
+    "root": [
+      0.12,
+      0.1,
+      0.09
+    ],
+    "tip": [
+      0.2,
+      0.17,
+      0.14
+    ]
+  },
+  "mass": {
+    "alpha": 0.8,
+    "volume": 0.002
+  },
+  "hairline": 0.58,
+  "layers": [
+    {
+      "id": "stubble",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          20,
+          218
+        ],
+        "rho": [
+          0.35,
+          1.0
+        ]
+      },
+      "strands": 1100,
+      "guides": 0,
+      "points": 3,
+      "length": {
+        "m": 0.004,
+        "jitter": 0.3
+      },
+      "dir": {
+        "flow": 0.3,
+        "lift": 0.85,
+        "jitter": 0.2
+      },
+      "shape": {
+        "bend": 0.0
+      },
+      "clump": {
+        "strength": 0.0
+      },
+      "width": [
+        0.0016,
+        0.0008
+      ],
+      "alpha": 0.65,
+      "tone": 1.0
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "mohawk",
+  "name": "mohawk",
+  "nameRu": "ирокез",
+  "tags": [
+    "stand"
+  ],
+  "comment": "10 cm crest on a stiff gelled lg 0.13 (G 17.5, B 0.46: stands), globalHz 3; shaved sides",
+  "color": {
+    "root": [
+      0.07,
+      0.06,
+      0.06
+    ],
+    "tip": [
+      0.12,
+      0.1,
+      0.1
+    ]
+  },
+  "mass": {
+    "alpha": 0.55,
+    "volume": 0.002
+  },
+  "hairline": 0.58,
+  "layers": [
+    {
+      "id": "crest",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          45,
+          165
+        ],
+        "rho": [
+          0.86,
+          1.0
+        ]
+      },
+      "strands": 520,
+      "guides": 12,
+      "points": 6,
+      "length": {
+        "m": 0.1,
+        "jitter": 0.15
+      },
+      "dir": {
+        "flow": 0.12,
+        "lift": 0.95,
+        "jitter": 0.08
+      },
+      "shape": {
+        "bend": 0.02
+      },
+      "clump": {
+        "strength": 0.4
+      },
+      "width": [
+        0.0034,
+        0.001
+      ],
+      "alpha": 0.92,
+      "tone": 1.0,
+      "physics": {
+        "lg": 0.13,
+        "globalHz": 3.0
+      },
+      "tags": [
+        "stand"
+      ]
+    },
+    {
+      "id": "shaved",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          20,
+          218
+        ],
+        "rho": [
+          0.3,
+          0.86
+        ]
+      },
+      "strands": 700,
+      "guides": 0,
+      "points": 3,
+      "length": {
+        "m": 0.0025,
+        "jitter": 0.3
+      },
+      "dir": {
+        "flow": 0.3,
+        "lift": 0.85,
+        "jitter": 0.2
+      },
+      "shape": {
+        "bend": 0.0
+      },
+      "clump": {
+        "strength": 0.0
+      },
+      "width": [
+        0.0014,
+        0.0007
+      ],
+      "alpha": 0.5,
+      "tone": 1.0
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "what": "world-select window (owner doc 20.11), opens after the 5 s link hold at the hub crystal; mock = look/world_select.png (1x over the hub frame)",
+ "ppm": 542.775,
+ "screen_px_at_1x": [1650, 1162],
+ "panel": {"rect_px": [930, 118, 1600, 1040], "corner_radius_px": 18,
+           "glass": "backdrop blur sigma 16 px, x0.30, + #03060A; crystal light: +0.10 x #4FA8FF falling off with distance from the core and toward the far edge; 1 px bevel line lit #8FC4FF on the crystal side, x0.12 on the far side; soft drop shadow 18 px",
+           "unity": "UI Image with a blur backdrop (URP blur RT or a pre-blurred grab), 9-slice frame sprite; the crystal-side light = a gradient Image (additive) aligned to the crystal's screen position"},
+ "title": {"text": "Выбор мира", "font": "Cormorant Garamond", "weight": 600, "size_px": 46, "colour": "#DDEBFA", "glow": "#4FA8FF x0.35, blur 6 px"},
+ "rows": {"top_px": 246, "height_px": 168, "icon_px": 128, "icon_left_px": 34, "text_left_px": 192},
+ "entries": [
+  {"id": "dead_valley", "name": "Мёртвая долина", "sub": "кладбище · зомби · некроманты", "open": true, "icon": "icon_dead_valley.png",
+   "name_font": [600, 40, "#DDEBFA"], "sub_font": [500, 23, "#8CA8C7"], "selected_frame": "1 px #4FA8FF x0.55 + inner fill x0.045 + outer glow 9 px"},
+  {"id": "locked", "name": "закрыт", "open": false, "icon": "icon_sealed.png", "name_font": [600, 40, "#666D7A"], "icon_tint": "greyscale x0.7, alpha 0.75"}
+ ],
+ "hint": {"text": "Enter — войти        Esc — назад", "font": [500, 22, "#7690AC"]},
+ "font_file": "fonts/CormorantGaramond[wght].ttf (variable wght 300-700), licence fonts/OFL.txt (SIL OFL 1.1, no credit duty)"
+}

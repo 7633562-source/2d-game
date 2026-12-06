@@ -1,0 +1,195 @@
+{
+ "ppm_1x": 542.775,
+ "ppm_4x": 2171.1,
+ "frame": "stand pose, side view facing right (+x), metres, y up from the sole",
+ "pivot_units": "pixels from the image's top-left, 1x (multiply by 4 for 4x)",
+ "joints_m": {
+  "pelvis": [
+   0,
+   0.90465
+  ],
+  "hip": [
+   0.0148,
+   0.90465
+  ],
+  "knee": [
+   0.0148,
+   0.47465
+  ],
+  "ankle": [
+   0.0148,
+   0.04465
+  ],
+  "lumbar": [
+   0,
+   1.06465
+  ],
+  "neck": [
+   0,
+   1.40465
+  ],
+  "head": [
+   0,
+   1.49465
+  ],
+  "shoulder": [
+   -0.032,
+   1.39
+  ],
+  "elbow": [
+   -0.032,
+   1.06
+  ],
+  "wrist": [
+   -0.032,
+   0.8
+  ]
+ },
+ "tree": {
+  "pelvis": [
+   null,
+   "pelvis"
+  ],
+  "torso": [
+   "pelvis",
+   "lumbar"
+  ],
+  "neck": [
+   "torso",
+   "neck"
+  ],
+  "head": [
+   "neck",
+   "head"
+  ],
+  "thigh": [
+   "pelvis",
+   "hip"
+  ],
+  "shin": [
+   "thigh",
+   "knee"
+  ],
+  "foot": [
+   "shin",
+   "ankle"
+  ],
+  "upper": [
+   "torso",
+   "shoulder"
+  ],
+  "lower": [
+   "upper",
+   "elbow"
+  ],
+  "hand": [
+   "lower",
+   "wrist"
+  ]
+ },
+ "draw_order_bottom_to_top": [
+  "far shin",
+  "far foot",
+  "far thigh",
+  "far lower",
+  "far hand",
+  "far upper",
+  "neck",
+  "pelvis",
+  "near shin",
+  "near foot",
+  "near thigh",
+  "torso",
+  "head",
+  "near lower",
+  "near hand",
+  "near upper"
+ ],
+ "far_limbs": "same images as the near ones",
+ "status": {
+  "thigh": "skin approved (ord-025) at skin noise x0.6; cloth = shaded briefs (m9), draft",
+  "shin": "approved (ord-025), skin noise x0.6",
+  "foot": "approved (ord-025), skin noise x0.6",
+  "pelvis": "draft (owner has not approved)",
+  "torso": "draft (owner has not approved)",
+  "neck": "draft (owner has not approved)",
+  "head": "draft (owner has not approved)",
+  "upper": "draft (owner has not approved)",
+  "lower": "draft (owner has not approved)",
+  "hand": "draft (owner has not approved)"
+ },
+ "pieces": {
+  "shin": {
+   "pivot_1x": [
+    51.021570000000004,
+    40.85784624999998
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "foot": {
+   "pivot_1x": [
+    40.021570000000004,
+    32.251096250000046
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "thigh": {
+   "pivot_1x": [
+    67.02157000000001,
+    60.464596250000085
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "pelvis": {
+   "pivot_1x": [
+    76.98850000000002,
+    144.4645962500001
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "torso": {
+   "pivot_1x": [
+    70.9885,
+    232.62059624999998
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "neck": {
+   "pivot_1x": [
+    49.9885,
+    96.07709625000011
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "head": {
+   "pivot_1x": [
+    68.98849999999999,
+    136.22734625
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "upper": {
+   "pivot_1x": [
+    43.61970000000001,
+    40.02875000000012
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "lower": {
+   "pivot_1x": [
+    31.61970000000001,
+    31.1445
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  },
+  "hand": {
+   "pivot_1x": [
+    27.6197,
+    23.266000000000016
+   ],
+   "source": "F:/hermes-data/media/2026-11-14/designer/ord-026/m9/pieces_1x"
+  }
+ },
+ "skin_noise": 0.6,
+ "far_hip_note": "the far hip is the same image; the game places its joint at x -0.0148"
+}

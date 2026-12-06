@@ -1,0 +1,118 @@
+{
+ "status": "proposal for the code lane (ord-034 r2); values tuned on the python mock only",
+ "core_m": [
+  0.0,
+  0.7099
+ ],
+ "key": {
+  "type": "Spot 360 at core_m",
+  "blend": "Multiply (style 0)",
+  "colour": "#4FA8FF",
+  "intensity": 1.2,
+  "inner_m": 0.35,
+  "outer_m": 3.9,
+  "falloff_strength": 0.8,
+  "volumetric": 0.08,
+  "shadows": "off"
+ },
+ "core": {
+  "type": "Spot 360 at core_m",
+  "blend": "Additive (style 1)",
+  "colour": "#CFE8FF",
+  "intensity": 0.8,
+  "inner_m": 0.05,
+  "outer_m": 0.7,
+  "volumetric": 0.25
+ },
+ "pulse": {
+  "what": "the crystal breathes: b(t) in [0,1], one breath per period, rise faster than fall",
+  "period_s": 1.6,
+  "frequency_hz": 0.625,
+  "rise_fraction": 0.38,
+  "b_of_phase": "ph = frac(t/period); b = ph<rise ? 0.5-0.5cos(pi ph/rise) : 0.5+0.5cos(pi (ph-rise)/(1-rise))",
+  "b_curve_keys_t_value": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.2,
+    0.244
+   ],
+   [
+    0.4,
+    0.738
+   ],
+   [
+    0.6,
+    1.0
+   ],
+   [
+    0.608,
+    1.0
+   ],
+   [
+    0.8,
+    0.91
+   ],
+   [
+    1.0,
+    0.662
+   ],
+   [
+    1.2,
+    0.35
+   ],
+   [
+    1.4,
+    0.097
+   ],
+   [
+    1.6,
+    0.0
+   ]
+  ],
+  "breath_variation": "b *= 1 + 0.15*N(0.45 t), N = Perlin in [-1,1]; clamp 0..1.15 (no two breaths equal)",
+  "micro_flicker": "s = 0.02*N(6 t) added to every channel below (shimmer, ~6 Hz)",
+  "glow_alpha": "0.8 + 0.2 b + s   (glow sprite alpha multiplier)",
+  "core_sprite_alpha": "0.65 + 0.35 b + s",
+  "key_intensity": "1.2 * (0.9 + 0.1 b + 0.5 s)   -> 1.08 .. 1.2",
+  "core_light_intensity": "0.8 * (0.75 + 0.25 b + s)   -> 0.6 .. 0.8",
+  "outer_radius_m": "3.9 * (1 + 0.015 b)",
+  "sync": "one script drives all from the same b(t); random time offset per crystal"
+ },
+ "shimmer": {
+  "what": "iridescent light play moving over the facets, additive over the crystal layer",
+  "file_1x": "crystal_fx/shimmer_A_1x_4x4.png",
+  "file_2x": "crystal_fx/shimmer_A_2x_4x4.png",
+  "frames": 16,
+  "loop_s": 2.4,
+  "fps": 6.667,
+  "frame_blending": "required (custom Unlit additive graph: Flipbook node, lerp frame k -> k+1)",
+  "material": "Unlit, Blend SrcAlpha One, HDR tint white x1.6, alpha x (0.85 + 0.3 b)",
+  "palette": [
+   "#80EBFF cyan",
+   "#E8F7FF ice-white",
+   "#BAA8FF faint violet",
+   "#9EDBFF soft blue"
+  ]
+ },
+ "glints": {
+  "what": "small soft cross flares popping on facet edges",
+  "file": "crystal_fx/glint_6x1.png",
+  "frames": 6,
+  "fps": 24,
+  "life_s": 0.25,
+  "rate_per_s": "1-2 (Poisson, mean 1.4); never two on the same point in a row",
+  "size_m": [
+   0.026,
+   0.045
+  ],
+  "rotation_deg": [
+   -15,
+   15
+  ],
+  "spawn_points_m": "pieces.json fx.glint_points_m (24 front-edge points, world, staff ground = 0)",
+  "material": "Particles/Unlit additive, HDR #E6F4FF x3; sort order above the glow"
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "ppm_1x": 542.775,
+ "frame": "stand pose, side view facing right (+x), metres, y up from the sole",
+ "pivot_units": "pixels from the image's top-left, 1x (multiply by 4 for 4x)",
+ "joints_m": {
+  "pelvis": [
+   0,
+   0.90465
+  ],
+  "hip": [
+   -0.0148,
+   0.90465
+  ],
+  "knee": [
+   -0.0148,
+   0.47465
+  ],
+  "ankle": [
+   -0.0148,
+   0.04465
+  ],
+  "lumbar": [
+   0,
+   1.06465
+  ],
+  "neck": [
+   0,
+   1.40465
+  ],
+  "head": [
+   0,
+   1.49465
+  ],
+  "shoulder": [
+   -0.032,
+   1.385
+  ],
+  "elbow": [
+   -0.032,
+   1.055
+  ],
+  "wrist": [
+   -0.032,
+   0.795
+  ]
+ },
+ "set": "zombie-s15",
+ "source": "ord-033 r8 bake (o33r8_bake.py) of the r7c variety, seed 15",
+ "tree": {
+  "pelvis": [
+   null,
+   "pelvis"
+  ],
+  "torso": [
+   "pelvis",
+   "lumbar"
+  ],
+  "neck": [
+   "torso",
+   "neck"
+  ],
+  "head": [
+   "neck",
+   "head"
+  ],
+  "upper": [
+   "torso",
+   "shoulder"
+  ],
+  "lower": [
+   "upper",
+   "elbow"
+  ],
+  "hand": [
+   "lower",
+   "wrist"
+  ]
+ },
+ "draw_order_bottom_to_top": [
+  "far lower",
+  "far hand",
+  "far upper",
+  "neck",
+  "pelvis",
+  "torso",
+  "head",
+  "near lower",
+  "near hand",
+  "near upper"
+ ],
+ "far_limbs": "same images as the near ones",
+ "legless": true,
+ "cut": "hip",
+ "status": "staged zombie bake (owner q13, q14 open)",
+ "zombie": {
+  "seed": 15,
+  "skin": "B",
+  "outfit": {
+   "id": "O1",
+   "layers": [
+    "jeans"
+   ]
+  },
+  "hair": "none",
+  "archetype": "none",
+  "finish": "rag",
+  "trouser_end": "knotted",
+  "drops": [
+   "foot",
+   "shin",
+   "thigh"
+  ]
+ },
+ "pieces": {
+  "neck": {
+   "pivot_1x": [
+    49.9885,
+    96.07709625000011
+   ]
+  },
+  "pelvis": {
+   "pivot_1x": [
+    94.9885,
+    154.4646
+   ]
+  },
+  "torso": {
+   "pivot_1x": [
+    80.9885,
+    242.6206
+   ]
+  },
+  "head": {
+   "pivot_1x": [
+    68.98849999999999,
+    136.22734625
+   ]
+  },
+  "lower": {
+   "pivot_1x": [
+    31.61970000000001,
+    30.858375000000045
+   ]
+  },
+  "hand": {
+   "pivot_1x": [
+    27.6197,
+    24.979875000000074
+   ]
+  },
+  "upper": {
+   "pivot_1x": [
+    43.61970000000001,
+    42.74262500000007
+   ]
+  }
+ },
+ "far_images": {
+  "upper": {
+   "file": "1x_far/far_upper.png",
+   "pivot_1x": [
+    43.61970000000001,
+    42.74262500000007
+   ],
+   "tone_dL": -4.0,
+   "alpha_iou_before_copy": 1.0
+  },
+  "lower": {
+   "file": "1x_far/far_lower.png",
+   "pivot_1x": [
+    31.61970000000001,
+    30.858375000000045
+   ],
+   "tone_dL": -4.0,
+   "alpha_iou_before_copy": 1.0
+  },
+  "hand": {
+   "file": "1x_far/far_hand.png",
+   "pivot_1x": [
+    27.6197,
+    24.979875000000074
+   ],
+   "tone_dL": -4.0,
+   "alpha_iou_before_copy": 1.0
+  }
+ },
+ "far_images_rule": "optional; far limb images on the near piece's canvas, outline and pivot; own wound layout, -4 L. A loader that ignores this key draws the far limbs with the near images."
+}

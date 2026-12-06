@@ -1,0 +1,106 @@
+{
+  "schema": "hair-style/2",
+  "extends": "_base",
+  "id": "shoulder_loose",
+  "name": "shoulder_loose",
+  "nameRu": "до плеч",
+  "tags": [
+    "long"
+  ],
+  "comment": "25 cm loose to the shoulders, 26x10 guides",
+  "color": {
+    "root": [
+      0.3,
+      0.13,
+      0.07
+    ],
+    "tip": [
+      0.45,
+      0.22,
+      0.12
+    ]
+  },
+  "mass": {
+    "alpha": 1.0,
+    "volume": 0.01
+  },
+  "hairline": 0.62,
+  "layers": [
+    {
+      "id": "main",
+      "draw": "near",
+      "zone": {
+        "theta": [
+          55,
+          215
+        ],
+        "rho": [
+          0.55,
+          1.0
+        ]
+      },
+      "strands": 1000,
+      "guides": 26,
+      "points": 10,
+      "length": {
+        "m": 0.25,
+        "jitter": 0.15
+      },
+      "dir": {
+        "flow": 0.7,
+        "lift": 0.22,
+        "jitter": 0.12
+      },
+      "shape": {
+        "bend": 0.8
+      },
+      "clump": {
+        "strength": 0.3
+      },
+      "width": [
+        0.003,
+        0.0009
+      ],
+      "alpha": 0.88,
+      "tone": 1.0
+    },
+    {
+      "id": "far",
+      "draw": "far",
+      "zone": {
+        "theta": [
+          110,
+          215
+        ],
+        "rho": [
+          0.6,
+          1.0
+        ]
+      },
+      "strands": 220,
+      "guides": 0,
+      "points": 10,
+      "length": {
+        "m": 0.23,
+        "jitter": 0.15
+      },
+      "dir": {
+        "flow": 0.7,
+        "lift": 0.22,
+        "jitter": 0.12
+      },
+      "shape": {
+        "bend": 0.8
+      },
+      "clump": {
+        "strength": 0.3
+      },
+      "width": [
+        0.003,
+        0.0009
+      ],
+      "alpha": 0.85,
+      "tone": 0.7
+    }
+  ]
+}

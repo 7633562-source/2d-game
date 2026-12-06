@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>2D physics demo</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: #F4EDE3; height: 100%; overflow: hidden; }
+      #unity-container { position: relative; width: 100%; height: 100%; }
+      #unity-canvas { display: block; width: 100%; height: 100%; background: #F4EDE3; }
+      #unity-loading-container { position: absolute; inset: 0; display: none; align-items: center;
+        justify-content: center; background: #F4EDE3; }
+      #unity-loading-bar { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #unity-progress-bar-empty { width: 260px; height: 6px; background: #E2D8C8; border-radius: 3px; overflow: hidden; }
+      #unity-progress-bar-full { width: 0%; height: 100%; background: #3A3A3A; transition: width .15s linear; }
+      #unity-footer { display: none; }
+      #curtain { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 18px; background: #F4EDE3; color: #3A3A3A;
+        font: 16px/1.4 "Segoe UI", Arial, sans-serif; transition: opacity .45s ease; }
+      #curtain.gone { opacity: 0; pointer-events: none; }
+      #curtain-title { font-size: 20px; letter-spacing: .02em; }
+      #curtain-bar { width: 280px; height: 6px; background: #E2D8C8; border-radius: 3px; overflow: hidden; }
+      #curtain-bar div { width: 0%; height: 100%; background: #3A3A3A; transition: width .2s linear; }
+      #curtain-hint { font-size: 13px; color: #8A8073; }
+    </style>
+  </head>
+  <body>
+    <div id="unity-container">
+      <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+      <div id="unity-loading-container">
+        <div id="unity-loading-bar">
+          <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer"></div>
+    </div>
+
+    <!-- The curtain: the page shows it until the game's first screen is up (C# calls HWHideCurtain).
+         A cold load is a 20 MB payload; without it the visitor sees the editor's default camera. -->
+    <div id="curtain">
+      <div id="curtain-title">Загрузка игры…</div>
+      <div id="curtain-bar"><div></div></div>
+      <div id="curtain-hint">первый кадр занимает до 30 секунд</div>
+    </div>
+
+    <script>
+      var curtain = document.getElementById("curtain");
+      var curtainBar = document.querySelector("#curtain-bar div");
+      var curtainHidden = false;
+
+      window.hermesCurtainHide = function () {
+        if (curtainHidden) return;
+        curtainHidden = true;
+        curtain.className = "gone";
+        setTimeout(function () { if (curtain && curtain.parentNode) curtain.parentNode.removeChild(curtain); }, 600);
+      };
+      // Never hang on the curtain if the game cannot report in.
+      setTimeout(window.hermesCurtainHide, 90000);
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+        else setTimeout(function () { warningBanner.removeChild(div); }, 5000);
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/web-20261206-de5bd14a1f1e-bbd532.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/web-20261206-de5bd14a1f1e-bbd532.data.unityweb",
+        frameworkUrl: buildUrl + "/web-20261206-de5bd14a1f1e-bbd532.framework.js.unityweb",
+        codeUrl: buildUrl + "/web-20261206-de5bd14a1f1e-bbd532.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "2D physics demo",
+        productVersion: "1.0",
+        showBanner: unityShowBanner,
+      };
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = function () {
+        createUnityInstance(document.querySelector("#unity-canvas"), config, function (progress) {
+          if (curtainBar) curtainBar.style.width = Math.round(100 * progress) + "%";
+        }).then(function (unityInstance) {
+          window.hermesUnity = unityInstance;
+        }).catch(function (message) {
+          if (curtain) {
+            document.getElementById("curtain-title").textContent = "Игра не загрузилась";
+            document.getElementById("curtain-hint").textContent = message;
+          }
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
